@@ -1,6 +1,3 @@
-# d3 Documentation
-
-
 ## Table of Contents
 
 * [Intro and Basic Vocabulary](Intro.md)
