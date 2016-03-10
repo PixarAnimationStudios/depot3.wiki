@@ -11,17 +11,17 @@ As a package spends time in d3, its status will change.
 
 ##### pilot
 
-Packages that are newer in d3 than the currently [live](#live) package for their [basename](welcome#basename) have the status 'pilot'.
+Packages that are newer in d3 than the currently [live](#live) package for their [basename](home#basename) have the status 'pilot'.
 
-All packages are pilots when first added to d3. Pilot packages can be manually installed on clients using the '[d3 install](Client#piloting)' command with the package's [edition](welcome#edition). 
+All packages are pilots when first added to d3. Pilot packages can be manually installed on clients using the [`d3 install`](Client#piloting) command with the package's [edition](home#edition). 
 
-Once installed, the pilot package's [basename](welcome#basename) is skipped during a [`d3 sync`](Client#syncing) so it won't get any automatic updates if another edition is made live. 
+Once installed, the pilot package's [basename](home#basename) is skipped during a [`d3 sync`](Client#syncing) so it won't get any automatic updates if another edition is made live. 
 
 ##### live
 
 Once a package has been [piloted](Client#piloting) and is ready for general deployment, it is released by [changing it's status to 'live'](Admin#make-live).
   
-There can only be one live package per [basename](welcome#basename) at a time, and using a basename to refer to a package will always yield the currently live one (if any).
+There can only be one live package per [basename](home#basename) at a time, and using a basename to refer to a package will always yield the currently live one (if any).
 
 When a package is made live...
 
@@ -31,18 +31,18 @@ When a package is made live...
     
   * It automatically installs on scoped computers.
     
-    At the next [`d3 sync`](Client#syncing), it will be installed if the computer is a member of any of the package's [auto-install groups](auto-groups).
+    At the next [`d3 sync`](Client#syncing), it will be installed if the computer is a member of any of the package's [auto-install groups](#auto-groups).
     
-  * It automatically updates any older [editions](welcome#edition). 
+  * It automatically updates any older [editions](home#edition). 
 
     At the next [`d3 sync`](Client#syncing), if an older edition is installed, and not a pilot, the new live one is installed.
   
 
-### deprecated
+##### deprecated
 
 A package that was once live, but has been superceded by a newer edition of it's  basename, becomes 'deprecated'.  Deprecated packages stay on the server until deleted either manually with [`d3admin delete`](Admin#delete) or with [auto-cleaning](Admin#auto-cleaning)
 
-### skipped
+##### skipped
 
 A package that is older than the currently live one for its basename, but was never  made live itself is 'skipped'. Skipped packages stay on the server until deleted either manually with [`d3admin delete`](Admin#delete) or with [auto-cleaning](Admin#auto-cleaning)
 
@@ -120,7 +120,7 @@ If this attribute is true, then before installing the package, any previously in
 Some packages should never be [uninstalled](Client#uninstalling), or serious problems will occur. Examples include: OS updates, security updates, and any Apple package that affects core frameworks of the OS. When this attribute is false, the package can never be uninstalled by d3.
 
 
-### Reboot (puppytime!)
+### Reboot (PuppyTime!)
 
 This is the 'requires restart' setting for the Casper package. 
 
