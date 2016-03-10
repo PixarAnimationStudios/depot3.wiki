@@ -60,9 +60,7 @@ The description is stored in the "Notes" field of the Casper package settings.
 
 ### Auto groups
 
-These are Casper computer groups (static or smart) whose members automatically get certain packages installed at the next [`d3 sync`](Client#syncing). 
-
-Packages in d3 have an attribute 'auto_groups' that contains a list of computer groups whose members should get this package automatically.  When d3 is [syncing](Client#syncing), it looks for any live packages whose auto_groups contain the machine doing the sync, and installs them if needed.
+These are Casper computer groups (static or smart) whose members will have the package automatically installed at the next [`d3 sync`](Client#syncing). 
 
 ##### Standard auto-installs
 
@@ -70,11 +68,11 @@ There is a special, pseudo-group-name used for auto-grouping called 'standard'. 
 
 ### Excluded groups
 
-Casper computer groups (static or smart) whose members are normally prohibitied from installing certain pacakges.
+One or more Casper computer groups (static or smart) whose members are normally prohibitied from installing the package 
 
-Packages in d3 have an attribute 'excluded_groups' that contains a list of computer groups whose members should never get this package.  Such packages don't even [show up as available](Client#getting-info-about-packages) for machines in those groups. 
+A computer in one of the package's excluded groups won't even see the package in the  [list of available packages](Client#getting-info-about-packages) 
 
-If [force](Client#force) is used the packages can be listed and installed.
+If [force](Client#force) is used, the package can be listed and installed.
 
 ### Pre- and Post- scripts
 
