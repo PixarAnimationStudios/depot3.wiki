@@ -31,25 +31,25 @@ Since then, work has been progressing on the third version of d3 with a goal of 
 
 The following terms are fundamental to understanding any discussion of d3.
 
-### basename
+### Basename
 
 A basename in d3 is a word used to identify all packages that install any version of the same thing. Every package has a basename, and will share it with other packages that install the same thing. For example "transmogrifier" could refer to all packages in d3 that install any version of Transmogrifier.app. 
 
 When a basename alone is used to specify a package, it always refers to the currently [live](#pilot--live) package for the basename. 
 
 
-### version
+### Version
 
 Every package also has a version, which is the version of the thing installed by the package. A package that installs Transmogrifier might install version 2.1.2, while another package that installs Transmogrifier might install version 2.2.3. Versions can include any alpha-numeric characters, e.g. "12.5a3", but they can't include spaces, which will be converted to underscores.
 
 
-### revision
+### Revision
 
 A package's revision is an integer representing how many times a single version of a basename has been added to d3. 
 
 When Transmogrifier 2.2.3 is added to d3 for the first time, it's revision will be 1.  Later, a problem may be discovered with the .pkg itself, and a new .pkg for version 2.2.3 might be created. When added to d3, the fixed .pkg will have revision 2.
 
-### edition
+### Edition
 
 The edition is a combination of basename, version, and revision of a package, joined by hyphens. It is a unique identifier for each package in d3.
 
