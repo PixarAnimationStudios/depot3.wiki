@@ -1,12 +1,12 @@
 ## Table of Contents
 
-* [Intro and Basic Vocabulary](Intro.md)
-  * [What is d3?](Intro.md#what-is-d3)
-  * [History](Intro.md#history)
+* [Intro and Basic Vocabulary](Home)
+  * [What is d3?](home#what-is-d3)
+  * [History](home#history)
   * [pilot & live](Intro.md#pilot--live) 
   * [basename](Intro.md#basename)
   * [version](Intro.md#version)
-  * [revision](Intro.md#revision)
+  * [revision](home#revision)
   * [edition](Intro.md#edition)
 
 * [Packages](Packages.md)
