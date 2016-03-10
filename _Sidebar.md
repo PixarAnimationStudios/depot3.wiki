@@ -1,5 +1,5 @@
 ## Table of Contents
-* [Intro and Basic Vocabulary](home)
+* [Home](home)
   * [What is d3?](home#what-is-d3)
   * [History](home#history)
   * [Basic Vocabulary](home#basic-vocabulary)
