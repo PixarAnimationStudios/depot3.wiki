@@ -3,7 +3,7 @@
 d3 is a package deployment and patch management system for OS X that enhances the 
 Casper Suite from [JAMF Software LLC](http://www.jamfsoftware.com/). It was created by Pixar Animation Studios.
 
-D3 adds these capabilities and more to Casper's package handling:
+d3 adds these capabilities and more to Casper's package handling:
 
 * Automatic software updates on clients when new versions are released on the server
 * Pre-release piloting of new packages
@@ -13,7 +13,7 @@ D3 adds these capabilities and more to Casper's package handling:
 * Both the client and admin tools are command-line only and fully scriptable
 * Admin command-line options allow integration with developer workflows and package-retrieval tools
 
-D3 is written in Ruby and available as a Ruby gem called ['depot3']. It interfaces with Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
+d3 is written in Ruby and available as a Ruby gem called ['depot3']. It interfaces with Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
 
 ## History
 
