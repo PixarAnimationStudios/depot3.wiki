@@ -1,13 +1,9 @@
-# Introduction to d3
-
-([Table of contents](TOC#table-of-contents))
-
 ## What is d3?
 
 d3 is a package deployment and patch management system for OS X that enhances the 
 Casper Suite from [JAMF Software LLC](http://www.jamfsoftware.com/). It was created by Pixar Animation Studios.
 
-D3 adds these capabilities to Casper's package handling:
+D3 adds these capabilities and more to Casper's package handling:
 
 * Automatic software updates on clients when new versions are released on the server
 * Pre-release piloting of new packages
@@ -17,8 +13,7 @@ D3 adds these capabilities to Casper's package handling:
 * Both the client and admin tools are command-line only and fully scriptable
 * Admin command-line options allow integration with developer workflows and package-retrieval tools
 
-D3 is written in Ruby and available as a Ruby gem called ['depot3']. It interfaces with 
-Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
+D3 is written in Ruby and available as a Ruby gem called ['depot3']. It interfaces with Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
 
 ## History
 
@@ -38,24 +33,21 @@ The following terms are fundamental to understanding any discussion of d3.
 
 ### basename
 
-A basename in d3 is a word used to identify all packages that install any version of the same thing. For example "transmogrifier" could refer to all packages in d3 that install any version of Transmogrifier.app. When a basename alone is used to specify a package, it always refers to the currently [live](#pilot--live) package for the basename. 
+A basename in d3 is a word used to identify all packages that install any version of the same thing. Every package has a basename, and will share it with other packages that install the same thing. For example "transmogrifier" could refer to all packages in d3 that install any version of Transmogrifier.app. 
 
-### pilot & live
+When a basename alone is used to specify a package, it always refers to the currently [live](#pilot--live) package for the basename. 
 
-When packages are added to d3, they are "in pilot" and their status is 'pilot'. This means they are yet approved for general deployment, but can be installed for testing using their edition (see below). When a pilot is installed on a computer, it won't be [automatically updated](#sync)  unless that exact package becomes 'live'
-
-After testing, the package can be [made live](#make-live), i.e. released. Only one package in a basename can be live at a time. This makes it available for installation by their basename alone.[Syncing a client](#sync) will auto-install the live package if appropriate, and update any previously installed package for the same basename.
-
-See also: [status](#status), [installing](#installing), [piloting](#piloting), [admin](#admin) 
 
 ### version
 
-This is the version of the thing installed by a package. A package that installs Transmogrifier might install version 2.1.2, while another package that installs Transmogrifier might install version 2.2.3. Versions can include any alpha-numeric characters, e.g. "12.5a3"
+Every package also has a version, which is the version of the thing installed by the package. A package that installs Transmogrifier might install version 2.1.2, while another package that installs Transmogrifier might install version 2.2.3. Versions can include any alpha-numeric characters, e.g. "12.5a3", but they can't include spaces, which will be converted to underscores.
 
 
 ### revision
 
-This is a number representing how many times some version of a basename has been added to d3. When Transmogrifier 2.2.3 is added to d3 for the first time, it's revision will be 1.  Later, a problem may be discovered with the .pkg itself, and a new .pkg for version 2.2.3 might be created. When added to d3, it will have the revision 2.
+A package's revision is an integer representing how many times a single version of a basename has been added to d3. 
+
+When Transmogrifier 2.2.3 is added to d3 for the first time, it's revision will be 1.  Later, a problem may be discovered with the .pkg itself, and a new .pkg for version 2.2.3 might be created. When added to d3, the fixed .pkg will have revision 2.
 
 ### edition
 
@@ -65,6 +57,36 @@ For example, there might be three editions of the basename 'transmogrifier' in d
 
 Only one edition of a basename can be installed at a time.
 
-See also: [status](#status)
+### Package
 
-([Table of contents](TOC#table-of-contents))
+A package in d3 is a package in Casper. It can be used as any other package in Casper, in policies and Casper Remote. When a package is added to d3 (possibly by importing from an existing Casper package), extra data is stored about it, which allows for d3's enhanced features. 
+
+### Receipt
+
+A receipt is the on-disk representation of a d3 Package installed onto a client computer. Receipts have basenames and editions just like packages. Only one receipt per basename can be installed at a time. d3 receipts are stored separately from JAMF receipts and Apple .pkg receipts.
+
+### Status
+
+As a package spends time in d3, its status will change. These are the statuses and a brief description of each. For details about the signifigance of each status, see [statuses](#statuses).
+
+##### pilot
+
+When a package is first added to d3, it's considered to be 'in pilot'. Pilot packages are not yet approved for general deployment, but can be manually installed (i.e. '[piloted](#piloting)') on individual machines for testing purposes.
+
+##### live
+
+Once a package has been [piloted](#piloting) and is ready for general deployment, it is released by making it 'live'.
+  
+There can only be one live package per [basename](#basename) at a time, and using a basename to refer to a package will always yield the currently live one (if any). 
+
+##### deprecated
+
+A package that was once live, but has been superceded by a newer edition of it's basename being made live.
+
+##### skipped
+
+A package that is older than the currently live one for its basename, but was never made live itself. 
+  
+##### missing
+
+A package that is still listed in d3, but has been removed from Casper.  Or, a [receipt](receipts) on a client computer where the matching package on the server has been removed from d3, or is marked as missing.
