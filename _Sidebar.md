@@ -1,8 +1,8 @@
 ## Table of Contents
-* [Intro and Basic Vocabulary](welcome)
-  * [What is d3?](welcome#what-is-d3)
-  * [History](welcome#history)
-  * [Basic Vocabulary](welcome#basic-vocabulary)
+* [Intro and Basic Vocabulary](home)
+  * [What is d3?](home#what-is-d3)
+  * [History](home#history)
+  * [Basic Vocabulary](home#basic-vocabulary)
 
 * [Packages](Packages)
   * [Status](Packages#status)
