@@ -1,5 +1,4 @@
 ## Table of Contents
-
 * [Intro and Basic Vocabulary](welcome)
   * [What is d3?](welcome#what-is-d3)
   * [History](welcome#history)
@@ -11,7 +10,6 @@
     * [Package](welcome#package)
     * [Receipt](welcome#receipt)
     * [Status](welcome#status)
-
 * [Packages](Packages.md)
   * [status](Packages.md#status)
   * [auto groups](Packages.md#auto-groups)
@@ -21,7 +19,6 @@
   * [remove first](Packages.md#remove-first)
   * [os limitations](Packages.md#os-limitations)
   * [expiration](Packages.md#expiration)
-
 * [Client](Client.md)
   * [d3 command-line utility](Client.md#d3-command-line-utility)
   * [receipts](Client.md#receipts)
