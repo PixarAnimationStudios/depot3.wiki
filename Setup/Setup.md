@@ -9,9 +9,12 @@ Eventually some or all of this will be automated, and this document will be upda
 - Preparing the servers
 - Installing d3 on your own machine
 - Adding your first package
-- Piloting your first package
-- Importing packages from Casper
+- Deploy your first package to your machine
+- Test sync for auto-updates
+- Import packages from Casper
 - Create Policies, Scripts, and Ext.Attrs.
-- Install d3 a client computer
-- Test sync & puppytime
 - Push to all clients.
+  - install d3
+  - install config
+  - install repoman
+  - install sync launchd job
