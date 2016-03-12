@@ -112,6 +112,6 @@ Finished sync
 
 Updated!
 
-The `d3 sync` command can be run at any time by an admin who wants to get things in sync.  However it's power comes from running it automatically at a decent interval, either with a Casper policy or a LaunchDaemon plist installed on the client computers.
+The `d3 sync` command can be run at any time by an admin who wants to get things in sync.  However it's power comes from running it automatically at a decent interval, either with a Casper policy or a LaunchDaemon installed on the client computers.
 
 

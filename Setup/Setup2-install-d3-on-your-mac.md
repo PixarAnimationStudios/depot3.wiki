@@ -25,22 +25,27 @@ Test out that it's installed by typing `d3 --version`
 ## Initial configuration
 
 ### ruby-jss.conf for API and Database access
-Make a copy of the default ruby-jss config file located in the "data" folder of the newly-installed gem. (e.g. /Library/Ruby/Gems/2.0.0/gems/ruby-jss-\<version>/data/ruby-jss.conf.default)
+Make a copy of the example ruby-jss config file located in the "data" folder of the newly-installed gem. (e.g. /Library/Ruby/Gems/2.0.0/gems/ruby-jss-\<version>/data/ruby-jss.conf.example)
 
-Open up your copy of ruby-jss.conf.default, and **read through it**, adding values as appropriate.  
+Open up your copy of ruby-jss.conf.example, and **read through it**, adding values as appropriate.  
 
 **IMPORTANT:**  This is where you'll put the **read-only** account names you created in 
 ["Preparing the servers"](Setup-server-prep.md)
 
 When finished, put your edited copy into /etc/ruby-jss.conf.  You'll also eventually be distributing this file to all your client computers.
 
+### The d3 support folder
+
+d3 keeps its working data in a support folder: /Library/Application Support/d3/. To set it up, grab it from inside the data folder of the newly installed depot3 gem (e.g. /Library/Ruby/Gems/2.0.0/gems/depot3-\<version>/data/d3/). Move or copy that d3 folder into /Library/Application Support/ and make sure it's not world or group writable.
+
 ### d3.conf for d3 client and admin settings.
-Make a copy of the default d3 config file located in the "data" folder of the newly-installed gem. (e.g. //Library/Ruby/Gems/2.0.0/gems/depot3-\<version>/data/d3.conf.default)
+In the d3 support folder you'll find an example d3 config file, d3.conf.example. Make a copy of it and open the copy in your preferred text editor.
 
-Open up your copy of d3.conf.default, and **read through it**, adding values as appropriate.  
+Then **read through it**, adding values as appropriate.  
 
-For some basic vocabulary that might be useful, see [The d3 wiki](https://github.com/PixarAnimationStudios/depot3/wiki#basic-vocabulary)
+For some useful basic vocabulary, see [The d3 wiki](https://github.com/PixarAnimationStudios/depot3/wiki#basic-vocabulary)
 
 **IMPORTANT:**   Credentials for read-write access will be dealt with in [Setup-d3admin](Setup-d3admin.md)
 
 When finished, put your edited copy into /etc/d3.conf.  You'll also eventually be distributing this file to all your client computers.
+
