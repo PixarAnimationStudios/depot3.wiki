@@ -4,7 +4,7 @@ Expiration is d3's ability to automatically uninstall packages from client compu
 
 In order to do this, d3 uses a separate program, d3RepoMan.app, to record timestamps every time an app is brought to the foregound, which is considered 'use'.
 
-Packages in d3 can be configured with an 'expiration' - and number of days without use before a package is removed, and an 'expiration\_path' - the path the the executable that must be brought to the foreground.
+Packages in d3 can be configured with an 'expiration' - a number of days without use before a package is removed, and an 'expiration\_path' - the path the the executable that must be brought to the foreground.
 
 When d3RepoMan is running, and you bring Transmogrifier.app to the foreground, it records a timestamp for the path /Applications/Transmogrifier.app/Contents/MacOS/Transmogrifier into a plist in the d3 support folder.
 
@@ -27,11 +27,13 @@ If all those things are true, then the package will be removed. After removal, i
 
 ## Setting up d3RepoMan
 
-If you'd like to use expiration, you'll need to install a launch agent to run it for every user who logs in.
+If you'd like to use expiration, you'll need to install a launch agent to run d3RepoMan for every console user who logs in.
 
-In the d3 support folder /Libaray/Applciation Support/d3/ (which you copied into place during [Installing d3 on your own machine](Setup2-install-d3-on-your-mac.md)) You'll find the launchd plist for d3RepoMan:  com.pixar.d3.RepoMan.plist.
+In the d3 support folder /Libaray/Applciation Support/d3/ (which you copied into place during [Installing d3 on your own machine](Setup2-install-d3-on-your-mac.md)) you'll find the launchd plist for d3RepoMan:  com.pixar.d3.RepoMan.plist.
 
-Copy that file into /Library/LaunchAgents, and set its ownership to 'root:wheel' and permissions to 0644.  Then either log out and back in, or run `launchctl load /Library/LaunchAgents/com.pixar.d3.RepoMan.plist`  (as yourself, not as root)
+Copy that file into /Library/LaunchAgents, and set its ownership to 'root:wheel' and permissions to 0644.  
+
+Then either log out and back in, or run `launchctl load /Library/LaunchAgents/com.pixar.d3.RepoMan.plist`  (as yourself, not as root)
 
 That should launch d3RepoMan, and it should start writing timestamps into a plist at /Library/Application Support/d3/Usage/\<username>.plist 
 

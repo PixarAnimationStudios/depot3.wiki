@@ -17,11 +17,13 @@ In this case, the sync won't even happen if the JSS isn't available.
 
 ## A puppytime logout policy
 
+This policy is somewhat required, or if not, you'll have to use your own method of executing puppytime at logout.
+
 This policy should be triggered by logout, and should run the command `puppytime`.  The puppytime command will exit very quickly if there are no puppies in the queue. If there are, any, it will start the process with the opt-out window.
 
 ## A puppytime notification policy
 
-This policy should be triggered by a custom trigger, which is saved in the d3.conf file. When something's added to the puppy-queue, and the last notification was not to recent, the policy will be triggered. 
+This policy should be triggered by a custom trigger, which is saved in the d3.conf file. When something's added to the puppy-queue, and the last notification was not too recent, the policy will be triggered. 
 
 The policy can do anything you'd like to notify the user about the updates available at logout. During policy execution, the environment variable D3_NOTIFYING_PUPPIES is set and contains a space-separated list of the editions to be installed.
 
@@ -45,13 +47,13 @@ The policy can be used to do anything you'd like - notify someone about the expi
 
 ## The admin 'make live' script
 
-This is a Casper script that's executed when a pkg is made live. If you use one, put it's name into d3.conf
+This is a Casper script that's executed when a package is made live. If you use one, put it's name into d3.conf
 
 The original use-case is for the script to send an email announcement about the now-live package to an appropriate audience, but it can do anything you'd like. 
 
 **Important**: This script is not executed using `jamf script` and it does not run as root. It runs as the user running d3admin, with that user's privileges. So, don't expect it to do root-ish things.
 
-During script execution, these environment variables are set, and the script and make use of them:
+During script execution, these environment variables are set, and the script can make use of them:
 
 - D3\_MAKE\_LIVE\_EDITION: the pkg edition
 - D3\_MAKE\_LIVE\_ADMIN: the admin making it live
@@ -61,7 +63,7 @@ During script execution, these environment variables are set, and the script and
 
 ## The client receipts extension attribute.
 
-If you'd like to gather data about the d3 receipts installed on your computers, and enhance the reporting about them in `d3admin report` then you'll want this extentsion attribute. 
+If you'd like to gather data about the d3 receipts installed on your managed computers, and enhance the reporting about them in `d3admin report` then you'll want this extentsion attribute. 
 
 Just create an extention attribute with these settings:
 
@@ -75,7 +77,7 @@ Just create an extention attribute with these settings:
 d3helper --rcpts-for-ea
 ```
 
-that d3helper option will return a summary of receipt info for the machine, in JSON format, already wrapped in `<result></result>` tags.  d3admin will use this data if the extention attribute name is available in d3.conf
+The --rcpts-for-ea d3helper option will spit out a summary of receipt info for the machine, in JSON format, already wrapped in `<result></result>` tags.  d3admin will use this data if the extention attribute name is available in d3.conf
 
 ## The client puppy queue extension attribute
 
@@ -93,4 +95,4 @@ Just create an extention attribute with these settings:
 d3helper --puppyq-for-ea
 ```
 
-that d3helper option will return a summary of puppy queue for the machine, in JSON format, already wrapped in `<result></result>` tags.  d3admin will use this data if the extention attribute name is available in d3.conf
+The --puppyq-for-ea d3helper option will return a summary of puppy queue for the machine, in JSON format, already wrapped in `<result></result>` tags.  d3admin will use this data if the extention attribute name is available in d3.conf

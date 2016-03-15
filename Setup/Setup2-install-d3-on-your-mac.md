@@ -1,6 +1,6 @@
 # Installing d3 on your first admin machine
 
-Be sure to follow the steps in ["Preparing the servers"](Setup-server-prep.md) first!
+Be sure to follow the steps in ["Preparing the servers"](Setup1-server-prep.md) first!
 
 
 
