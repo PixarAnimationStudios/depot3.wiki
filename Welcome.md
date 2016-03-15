@@ -18,11 +18,16 @@ d3 adds these capabilities and more to Casper's package handling:
 d3 is written in Ruby and available as a [github project](https://github.com/PixarAnimationStudios/depot3) and a [Ruby gem](https://rubygems.org/gems/depot3/) called 'depot3'. It interfaces with Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
 
 ##### What d3 isn't
+
 d3 makes no attempt to automatically search and retrieve newly-available patches or updates from the internet. It works with packages you provide or create (d3 can build them for you!)
 
 An eventual goal is to integrate a tool like [AutoPkg](https://autopkg.github.io/autopkg/) for this purpose.
 
+d3 will not work with Cloud instances of the JSS. It requires MySQL access to the JSS database. 
 
+It also requires that the the master distribution point be a regular fileshare distribution point, not a JDS.  There is minimal support for a cloud-based distribution point for failover access to package installers (the Casper REST API has no access to cloud distribution point data)
+
+d3 was written for Pixar's environment, which is very simple in comparison with what many other Casper user's have.  That said, part of the reason we've made it open-source is with the hopes that others will be able to improve it, making it useful for a wider range of Casper users.
 
 ## History
 
@@ -54,7 +59,7 @@ The following terms are fundamental to understanding any discussion of d3.
 
 A basename in d3 is a word used to identify all packages that install any version of the same thing. Every package has a basename, and will share it with other packages that install the same thing. For example "transmogrifier" could refer to all packages in d3 that install any version of Transmogrifier.app. 
 
-When a basename alone is used to specify a package, it always refers to the currently [live](#pilot--live) package for the basename. 
+When a basename alone is used to specify a package, it always refers to the currently live package ([see #Status below)](#status) for the basename. 
 
 
 ### Version
@@ -72,13 +77,13 @@ When Transmogrifier 2.2.3 is added to d3 for the first time, it's revision will 
 
 The edition is a combination of basename, version, and revision of a package, joined by hyphens. It is a unique identifier for each package in d3.
 
-For example, there might be three editions of the basename 'transmogrifier' in d3 at the same time:  transmogrifier-2.1.2-1, transmogrifier-2.1.2-2, and transmogrifier-2.2.3-1. When specifying any package that isn't [live](#live), the edition is used to identify it.
+For example, there might be three editions of the basename 'transmogrifier' in d3 at the same time:  transmogrifier-2.1.2-1, transmogrifier-2.1.2-2, and transmogrifier-2.2.3-1. When specifying any package that isn't live ([see #Status below)](#status), the edition is used to identify it.
 
 Only one edition of a basename can be installed at a time.
 
 ### Package
 
-A package in d3 is a package in Casper. It can be used as any other package in Casper, in policies and Casper Remote. When a package is added to d3 (possibly by importing from an existing Casper package), extra data is stored about it, which allows for d3's enhanced features. 
+A package in d3 is a package in Casper. It can be used as any other package in Casper, in policies and Casper Remote (but be careful with that!). When a package is added to d3 (possibly by importing from an existing Casper package), extra data about it is stored in the JSS, which allows for d3's enhanced features. 
 
 ### Receipt
 
@@ -86,11 +91,11 @@ A receipt is the on-disk representation of a d3 Package installed onto a client 
 
 ### Status
 
-As a package spends time in d3, its status will change. Here are the statuses and a brief description of each. Receipts update their status from their matching package at every sync. For details about the signifigance of each status, see the full discussion of [Packages](packages) and [Receipts](receipts).
+As a package spends time in d3, its status will change. Here are the statuses and a brief description of each. Receipts update their status from their matching package at every sync. For details about the signifigance of each status, see the full discussion of [packages](Packages) and [receipts](Receipts).
 
 ##### pilot
 
-When a package is first added to d3, it's considered to be 'in pilot'. Pilot packages are not yet approved for general deployment, but can be manually installed (i.e. '[piloted](packages#piloting)') on individual machines for testing purposes.
+When a package is first added to d3, it's considered to be 'in pilot'. Pilot packages are not yet approved for general deployment, but can be manually installed (i.e. '[piloted](Client#piloting)') on individual machines for testing purposes.
 
 ##### live
 
@@ -108,19 +113,19 @@ A package that is older than the currently live one for its basename, but was ne
   
 ##### missing
 
-A package that is still listed in d3, but has been removed from Casper.  Or, a [receipt](receipts) on a client computer where the matching package on the server has been removed from d3, or is marked as missing.
+A package that is still listed in d3, but has been removed from Casper.  Or, a [receipt](receipts) who's the matching package has status 'missing', or no longer exists in d3.
 
 ### PuppyTime!
 
 Some packages require a reboot, so auto-installing them can be problematic. 
 
-When d3 installs a package that needs a reboot, it doesn't actually install it, but add's a reference to the "puppy queue" - a list of packages awaiting logout before they are installed.
+When d3 installs a package that needs a reboot, it doesn't actually install it, but adds its edition to the "puppy queue" - a list of packages awaiting logout before they are installed.
 
 When a package is added to the puppy queue, a policy is potentially triggered which can notify the user to log out as soon as possible.
 
 When logout happens, a logout policy is execute which runs `puppytime`.
 
-Puppytime examines the queue, and installs any packages listed. While doing so, it displays a slideshow - originally of cute puppies, to let the user know the machine isn't hung.
+Puppytime examines the queue, and installs any packages listed. While doing so, it displays a slideshow - originally of cute puppies - to let the user know the machine isn't hung.
 
 The default images that come with d3 are still puppies, but you can use any images you'd like.
 
@@ -131,3 +136,7 @@ When the installs are complete, puppytime will either:
 or
 
 - run a policy which will reboot the machine (and possibly do other things first)
+
+## Getting Started
+
+To start using d3 with your JSS Take a look at the [Setup Guide](Setup)
