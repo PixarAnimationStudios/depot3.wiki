@@ -4,6 +4,8 @@
   * [History](home#history)
   * [Basic Vocabulary](home#basic-vocabulary)
 
+* [Setting up d3](setup/setup)
+
 * [Packages](Packages)
   * [Status](Packages#status)
   * [Package properties](Packages#package-properties)
