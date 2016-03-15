@@ -6,9 +6,9 @@ Probably the easiest way to do this is by making a Casper package with Composer,
 
 Casper policies, or any other non-d3 method, should probably always be used to push out d3 itself, and any updates to it. If you deploy d3 with d3, you risk chicken-and-egg problems.
 
-Client computers will need all the same things you did when you [Installed d3 on your own machine](Setup2-install-d3-on-your-mac.md)
+Client computers will need all the same things you did when you [Installed d3 on your own machine](Setup2-install-d3-on-your-mac)
 
-If you plan to use expiration, you'll need to [set that up](Setup8-Expiration.md) as well.
+If you plan to use expiration, you'll need to [set that up](Setup8-Expiration) as well.
 
 Here's a list of what should be installed onto client computers:
 

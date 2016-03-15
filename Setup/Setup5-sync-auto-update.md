@@ -4,7 +4,7 @@ The primary goal of d3 is to automatically deploy updates and patches to install
 
 Lets test it out. 
 
-First we need to add a new version of our package to d3. For testing you can use the same source .pkg or .dmg that you used in [Adding your first package](Setup3-add-first-package.md)
+First we need to add a new version of our package to d3. For testing you can use the same source .pkg or .dmg that you used in [Adding your first package](Setup3-add-first-package)
 
 This time, lets use d3admin in command-line mode rather than walkthru mode.  There are many options available to set the properties of the new package from the command-line, but since the package will inherit properties from the earlier one, we will only use a few:
 

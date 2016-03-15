@@ -29,7 +29,7 @@ If all those things are true, then the package will be removed. After removal, i
 
 If you'd like to use expiration, you'll need to install a launch agent to run d3RepoMan for every console user who logs in.
 
-In the d3 support folder /Libaray/Applciation Support/d3/ (which you copied into place during [Installing d3 on your own machine](Setup2-install-d3-on-your-mac.md)) you'll find the launchd plist for d3RepoMan:  com.pixar.d3.RepoMan.plist.
+In the d3 support folder /Libaray/Applciation Support/d3/ (which you copied into place during [Installing d3 on your own machine](Setup2-install-d3-on-your-mac)) you'll find the launchd plist for d3RepoMan:  com.pixar.d3.RepoMan.plist.
 
 Copy that file into /Library/LaunchAgents, and set its ownership to 'root:wheel' and permissions to 0644.  
 
