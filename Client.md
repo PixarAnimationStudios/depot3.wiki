@@ -4,7 +4,7 @@ A d3 client is a computer managed by Casper, that uses d3 to do local package ma
 
 ## d3 command-line utility
 
-The `d3` command is the heart of d3 and us used for [piloting](#piloting), [installing](#installing), [uninstalling](#uninstalling), [syncing](#syncing), and generating various lists and info. Use `d3 help` to see the [help summary](d3_help). Other than showing the help, d3 must be used with root privileges. 
+The `d3` command is the heart of d3 and us used for [piloting](#piloting), [installing](#installing-packages), [uninstalling](#uninstalling), [syncing](#syncing), and generating various lists and info. Use [`d3 help`](d3_help) to see the usage summary. Other than showing the help, d3 must be used with root privileges. 
 
 The general form of a d3 command-line is `sudo d3 [options] action [target [...]]`
 
@@ -19,28 +19,28 @@ For a summary of all actions, targets, and options, see the [d3 Help Summary](d3
 
 ## Receipts
 
-d3 keeps track of what's installed by maintaining a set of [receipts](Receipts) on the local disk. These receipts are separate from the JSS package receipts, and also different from the Apple package receipt system available via `pkgutil`. A d3 receipt stores all info needed to work with the package after installation. 
+d3 keeps track of what's installed by maintaining a set of [receipts](Receipts) locally. These receipts are separate from the JSS package receipts, and also different from the Apple package receipt system available via `pkgutil`. A d3 receipt stores all info needed to work with the package after installation. 
 
 
 ## Installing packages
 
 Installation is done with the install action: `d3 install <basename>`. This causes the currently [live](Pacakge#status) package for the basename to be installed.
 
-Some packages will be automatically installed on some computers during [sync](#syncing)
+Some packages will be automatically installed on some computers during [sync](#syncing).
 
-During installation, d3 will first check that no [prohibiting process](Packages#prohibiting-process) is running, and then might [uninstall older versions](Packages#remove-first) of its basename. Then d3 will run any [pre-install script](Packages#pre-and-post-scripts). If the script exits successfully, the package is installed using `jamf install` and if the install was successful, any [post-install script](Packages#pre-and-post-scripts) is run.
+During package installation, d3 will first check that no [prohibiting process](Packages#prohibiting-process) is running, and then might [uninstall older versions](Packages#remove-first) of its basename. Then d3 will run any [pre-install script](Packages#pre-and-post-scripts). If the script exits successfully, the package is installed using `jamf install` and if the install was successful, any [post-install script](Packages#pre-and-post-scripts) is run.
 
-In order to install, d3 needs to know the name of a non-root 'admin' who is doing the install. If d3 can't figure out a name on it's own, it must be provided with the -a/--admin option.  
+In order to install a pacakge, d3 needs to know the name of a non-root 'admin' who is doing the install. If d3 can't figure out a name on it's own, it must be provided with the -a/--admin option. When doing a d3 install in a script or Casper policy or any other automated way other than syncing, use the --admin command to provide the name of the script or policy doing the install.
 
 ### Piloting
 
-In order to test a package before it is made [live](Pacakge#status), install it by specifying its [edition](Welcome#edition): `d3 install <edition>` 
+In order to test a package before it's made [live](Pacakge#status), you can install it on a test machine by specifying its [edition](Welcome#edition): `d3 install <edition>` 
 
-d3 will then install that package and it's receipt will be marked as a [pilot](Packages#status) 
+d3 will then install that package and it's receipt will be marked as a [pilot](Receipts#status) 
 
 While a receipt is in pilot, the [sync](#sync) process will stop auto-updating that basename. The only exception to this is when the edition being piloted becomes live, in which case the receipt for the pacakge is modified to reflect that, and the package is no longer in pilot.
 
-If a package is in pilot on some machine, and some other, newer package becomes live, that machine will _never_ get any new version of the basename until someone uninstalls the pilot with `d3 depilot edition`. 
+If a receipt is in pilot on some machine, and some other, newer package becomes live, the receipt becomes [skipped](Receipts#skipped) that machine will _never_ get any new version of the basename until someone uninstalls the receipt, or manually installs the live one with [force](#force). 
 
 It is ultimately the responsibility of the admin doing the piloting to ensure clients are depiloted as needed. To help with this, [d3admin](#d3admin) can generate reports of clients that are piloting packages.
 
@@ -54,7 +54,7 @@ See [pre- and post- scripts](#pre-and-post-scripts) for a discussion of conditio
 If a package is marked as removable, then `d3 uninstall basename` will uninstall it.  To uninstall pilots, you must use `d3 depilot basename`
 
 
-## sync
+## syncing
 
 Syncing is the heart of d3's automation. When the command `d3 sync` is run on a client, these things happen:
 
