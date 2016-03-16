@@ -1,46 +1,44 @@
 # d3 Client
 
-([Table of contents](TOC#table-of-contents))
-
-A d3 client is a computer managed by Casper, that uses d3 to do local package management, as well as the command-line utility used to do it. 
+A d3 client is a computer managed by Casper, that uses d3 to do local package management. It's also the command-line tool called `d3` used for installing d3 packages, and working with receipts on the computer. 
 
 ## d3 command-line utility
 
-The `d3` command is the heart of d3 and us used for [piloting](#piloting), [installing](#installing), [uninstalling](#uninstalling), [syncing](#sync), and generating various lists and info. Use `d3 help` to see the help screen. Most use of d3 must be done as root. 
+The `d3` command is the heart of d3 and us used for [piloting](#piloting), [installing](#installing), [uninstalling](#uninstalling), [syncing](#syncing), and generating various lists and info. Use `d3 help` to see the [help summary](d3_help). Other than showing the help, d3 must be used with root privileges. 
 
-The general form of a d3 commandline is `d3 [options] command [argument [...]]`
+The general form of a d3 command-line is `sudo d3 [options] action [target [...]]`
 
-- A command is always required, and tells d3 what you want to do, e.g. 'install', 'sync', 'list-available', and so on.
-- The argument(s) are thing or things you want to perform the command with
+- An action is always required, and tells d3 what you want to do, e.g. 'install', 'sync', 'list-available', and so on.
+- The target(s) are thing or things you want to perform the command with
 - The options can change the behavior of the command, or provide extra info.
 
-For detailed documentation of all commands and options, see [TODO: add this link](d3-man-page)
+Throughout this page, the 'sudo' is implied.
+
+For a summary of all actions, targets, and options, see the [d3 Help Summary](d3_help)
 
 
-## receipts
+## Receipts
 
-d3 keeps track of what's installed by maintaining a set of receipts on the local disk. These receipts are separate from the JSS package receipts, and also different from the Apple package receipt system available via `pkgutil`. A d3 receipt stores all info needed to work with the package after installation. 
+d3 keeps track of what's installed by maintaining a set of [receipts](Receipts) on the local disk. These receipts are separate from the JSS package receipts, and also different from the Apple package receipt system available via `pkgutil`. A d3 receipt stores all info needed to work with the package after installation. 
 
 
-## installing packages
+## Installing packages
 
-d3 has two commands that install packages: install and pilot.
+Installation is done with the install action: `d3 install <basename>`. This causes the currently [live](Pacakge#status) package for the basename to be installed.
 
-Most normal installation is done with the install command: `d3 install basename`.
+Some packages will be automatically installed on some computers during [sync](#syncing)
 
-This causes the currently [live](#status) package for the basename to be installed. More than one basename can be provided, all will be installed.
-
-During installation, d3 will first check that no [prohibiting process](#prohibiting-process) is running, and then will uninstall older versions of its basename if the remove-first attribute is true. Then d3 will run any [pre-install script](#pre-and-post-scripts). If the script exits successfully, the package is installed using `jamf install` and if the install was successful, any [post-install script](#pre-and-post-scripts) is run.
+During installation, d3 will first check that no [prohibiting process](Packages#prohibiting-process) is running, and then might [uninstall older versions](Packages#remove-first) of its basename. Then d3 will run any [pre-install script](Packages#pre-and-post-scripts). If the script exits successfully, the package is installed using `jamf install` and if the install was successful, any [post-install script](Packages#pre-and-post-scripts) is run.
 
 In order to install, d3 needs to know the name of a non-root 'admin' who is doing the install. If d3 can't figure out a name on it's own, it must be provided with the -a/--admin option.  
 
-### piloting
+### Piloting
 
-In order to test packages before they are made live, install them with the 'pilot' command: `d3 pilot edition` 
+In order to test a package before it is made [live](Pacakge#status), install it by specifying its [edition](Welcome#edition): `d3 install <edition>` 
 
-d3 will then install the [pilot](#status) package indicated by the [edition](#edition) as described above. 
+d3 will then install that package and it's receipt will be marked as a [pilot](Packages#status) 
 
-However! Once a package is in pilot, the [sync](#sync) process will stop auto-updating that basename. The only exception to this is when the edition being piloted becomes live, in which case the receipt for the pacakge is modified to reflect that, and the package is no longer in pilot.
+While a receipt is in pilot, the [sync](#sync) process will stop auto-updating that basename. The only exception to this is when the edition being piloted becomes live, in which case the receipt for the pacakge is modified to reflect that, and the package is no longer in pilot.
 
 If a package is in pilot on some machine, and some other, newer package becomes live, that machine will _never_ get any new version of the basename until someone uninstalls the pilot with `d3 depilot edition`. 
 

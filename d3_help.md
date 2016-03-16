@@ -1,36 +1,19 @@
-# d3
+# d3 Help Summary
 ---
 
+Below is the command-line help output for the d3 command. 
 
-## NAME
-
-   **d3**  - The client-side tool for the [d3 package/patch management & deployment system](Intro.md)
-   
-## SYNOPSIS
-
-d3 action [target [...]] [options]
-
-## CONTENTS
-
-## DESCRIPTION
-
-d3 is the client-side tool for working with d3 packages on client computers. It is used to install, test, uninstall, update, list, and otherwise manage packages.  
-
-It can perform two kinds of actions: package & receipt manipulation, or information listing. Each action has a long and short form, for example `d3 install` or `d3 i`
-
-The 'sync' action is the core of d3's automation, and the `d3 sync` command is meant to be automatically executed one or more times per day, usually via a launchd daemon or a Casper policy.
-
-The options can modilfy how an action is performed, or provide addtional information needed for the action. 
-
-All d3 actions must be run as the superuser, because it needs to read secure information for accessing the JSS and its MySQL database.
+For details about using d3, inculding definitions of important terms, see the [introduction](Welcome) and [client documentation](Client).
 
 
-#### Important vocabulary
-
-Please see [the introduction to d3](Intro.md#basic-vocabulary) for some basic vocabulary fundamental to understanding any discussion of d3. 
-
-## DETAILS
+## Help Output
 ```
+d3: package/patch management & deployment tool to enhance the package-
+handling capabilities of the Casper Suite from JAMF Software, LLC.
+
+Usage: d3 action [target [...]] [options]
+Use -H for help
+
 Actions:
   install   i  <basename/edition>       - Install pkgs or queue for logout
   uninstall u  <basename>               - Uninstall pkgs
@@ -72,47 +55,9 @@ Options:
   -V, --version                - Show d3 version info
   -H, --help                   - Show this help info
 
-
+Notes
+ - All <targets> can be a list of several, space-separated
+ - When a basename is given as an argument, the currently live, queued,
+   or installed edition is used
 ```
   
-## NOTES
-- All targets can be a list of several, space-separated
-- When a basename is given as an argument, the currently live, queued, or installed edition is used
-
-
-## ENVIRONMENT 
-
-While d3 is running, the following environment variables may be set:
-
-ENV |  description
---- | -------------
-D3_SYNCING |  set to 1 during a sync
-D3_FORCE  | set to 1 if --force was used
-D3_ADMIN  | set to the admin name running d3
-D3_DEBUG  | set to 1 if client was set to debug mode.
-D3\_AUTO_INSTALLING | set to 1 if an install is an auto-install
-D3\_AUTO_UPDATING | set to 1 if an install is an auto-update
-D3\_UNINSTALLING\_BEFORE_INSTALL | set to the edition of the rcpt being UNinstalled
-D3\_RUNNING\_PRE_INSTALL | set to the edition of the pkg being installed
-D3_INSTALLING | set to the edition of the pkg being installed 
-D3\_PKG_STATUS | set to the status of the pkg being installed
-D3\_RUNNING\_POST_INSTALL | set to the edition of the pkg being installed
-D3\_EXPIRING_PKG | set to the edition of the pkg being expired
-D3\_FINISHED_EXPIRATIONS | set to a space-separated list if editions expired, if any when the expiration policy is runing
-D3\_RUNNING\_PRE_REMOVE  | set to the edition of the pkg being uninstalled
-D3_UNINSTALLING | set to the edition of the pkg being uninstalled
-D3\_RUNNING\_POST_REMOVE | set to the edition of the pkg being uninstalled
-D3\_NOTIFYING_PUPPIES | set to a space-separated list if editions of items in the puppy-queue when the puppytime notification policy is running
-D3\_RUNNING_PUPPYTIME | set to 1 during logout-installation of pkgs requiring reboot
-D3\_REBOOTING_PUPPIES | set to 1 during the puppy-reboot-policy
-      
-## SEE ALSO
-
-[d3admin](d3admin.md), [Introduction to d3](Intro.md), [puppytime](puppytime.md), [d3helper](d3helper.md)
-
-
-## AUTHORS
-
-d3 was written by Chris Lasell at Pixar Animation Studios \<[chrisl@pixar.com](mailto:chrisl@pixar.com)\>
-
-## COPYRIGHT

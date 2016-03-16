@@ -122,4 +122,33 @@ More detailed info can be obtained by running one of the `d3 list-*` commands on
 ### d3admin and your keychain
 
 
+
+
+## ENVIRONMENT 
+
+While d3 is running, the following environment variables may be set:
+
+ENV |  description
+--- | -------------
+D3_SYNCING |  set to 1 during a sync
+D3_FORCE  | set to 1 if --force was used
+D3_ADMIN  | set to the admin name running d3
+D3_DEBUG  | set to 1 if client was set to debug mode.
+D3\_AUTO_INSTALLING | set to 1 if an install is an auto-install
+D3\_AUTO_UPDATING | set to 1 if an install is an auto-update
+D3\_UNINSTALLING\_BEFORE_INSTALL | set to the edition of the rcpt being UNinstalled
+D3\_RUNNING\_PRE_INSTALL | set to the edition of the pkg being installed
+D3_INSTALLING | set to the edition of the pkg being installed 
+D3\_PKG_STATUS | set to the status of the pkg being installed
+D3\_RUNNING\_POST_INSTALL | set to the edition of the pkg being installed
+D3\_EXPIRING_PKG | set to the edition of the pkg being expired
+D3\_FINISHED_EXPIRATIONS | set to a space-separated list if editions expired, if any when the expiration policy is runing
+D3\_RUNNING\_PRE_REMOVE  | set to the edition of the pkg being uninstalled
+D3_UNINSTALLING | set to the edition of the pkg being uninstalled
+D3\_RUNNING\_POST_REMOVE | set to the edition of the pkg being uninstalled
+D3\_NOTIFYING_PUPPIES | set to a space-separated list if editions of items in the puppy-queue when the puppytime notification policy is running
+D3\_RUNNING_PUPPYTIME | set to 1 during logout-installation of pkgs requiring reboot
+D3\_REBOOTING_PUPPIES | set to 1 during the puppy-reboot-policy
+
+
 ([Table of contents](TOC#table-of-contents))

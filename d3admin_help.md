@@ -1,83 +1,100 @@
-# d3admin
+# d3admin Help Summary
 ---
 
-## NAME
+Below is the command-line extended help output for the d3admin command. 
 
-   **d3admin** - A command-line tool for creating and maintaining packages in the [d3 package/patch management & deployment system](Intro.md)
-
-## SYNOPSIS
-
-   d3admin action target [target...] [options]
-
-## CONTENTS
-
-## DESCRIPTION
-
-#### Important vocabulary
-
-Please see [the introduction to d3](Intro.md#basic-vocabulary) for some basic vocabulary fundamental to understanding any discussion of d3. 
-
-d3admin is a tool for administering packages in d3. It can be used to:
-
-* Add a new pilotable package to d3
-* Import Casper packages into d3.
-* Change properties of a package in d3
-* Make a package live
-* Delete a package from d3
-* Show details of a package in d3
-* Show lists of packages in d3
-* Report d3 packages installed on client machines as of the last recon
-* Configure up server info and default values for d3admin.
-
-Each action takes one or more targets to work on, and can accept options.
-
-All actions can take the --walkthru option, in which case the user will be prompted for a target and all options.  Without --walkthru, required options must be provided on the commandline, 
-and options not provided will use inherited or default values.
-
-d3admin cannot be used as the superuser (root) and perhaps as other users depending on site configuration. The username performing certain actions is recorded in the d3 package data, and needs to be a meaningful name.
-
-This manpage describes the d3admin executable. For a full discussion of using d3admin in context, please see [The d3admin manual](Admin.md)
+For details about using d3, inculding definitions of important terms, see the [introduction](Welcome) and [admin documentation](Admin).
 
 
-## DETAILS
+
+## Extended Help Output
 ```
+3admin is a tool for administering packages in d3, a package/patch
+management & deployment tool that enhances the package-handling capabilities
+of the Casper Suite from JAMF Software, LLC.
+
+For detailed documentation see:
+    http://some/url/here
+
+Important Terms:
+
+- basename:   A word used to identify all packages that install any version of
+              the same thing. E.g. 'filemaker' or 'transmogrifier' When a
+              basename is used to specify a package, it refers to the currently
+              live package for the basename. (see below)
+
+- edition:    A unique identifier for a package or receipt in d3. It is made of
+              the basename, version, and revision, joined by dashes.
+              E.g. 'transmogrifier-2.2.1-2'
+              Editions specify individual packages regardless of their status.
+
+- live:       Each edition has a status: pilot, live, skipped, deprecated, or
+              missing. Only one edition per basename can be 'live' a a time.
+              When an edition is made live, it's approved for general deployment
+              and is the edition installed with 'd3 install <basename>'. It will
+              also auto-install on computers in the packages auto-groups, and it
+              will auto-update on any computers with older editions of the same
+              basename already installed.
+
+- walkthru:   Any action can take the --walkthru option and you'll be prompted
+              for targets (if needed) and options.
+              Without --walkthru, you must provide all values with command-line
+              options. Anything not on the command-line will use a default or
+              inherited value, or cause an error if the option was required.
+
+Usage: d3admin action target [options]
+
+When refering to a package on the server, a basename imples the currently live
+edition for that basename. Refering to a package by edition specifies an
+individual package regardless of status.
+
 
 === Actions and their required targets & options ===
 
-  add          Add a new pilot package to d3
-                     Target = basename unless -w
-                     Without -w, requires -v, -r, & -s
+  add      Add a new pilot package to d3
+             Target = basename unless -w
+             Without -w, requires -v, -r, & -s
 
-  edit         Change properties of existing package in d3
-                     Target = basename or edition unless -w
+  edit     Change properties of existing package in d3
+             Target = basename or edition unless -w
 
-  live         Make existing pilot package live
-                     Target = edition unless -w
+  live     Make existing pilot package live
+             Target = edition unless -w
 
-  delete       Delete an existing package from d3
-                     Target = basename or edition unless -w
+  delete   Delete an existing package from d3
+             Target = basename or edition unless -w
 
-  info         Show details of an package in d3
-                     Target = basename or edition unless -w
+  info     Show details of an package in d3
+             Target = basename or edition unless -w
 
-  show         Show a list of packages in d3
-                     Target = all, pilot, live, skipped, deprecated,
-                     missing, auto, or excluded
-                     Defaults to all. auto and excluded require -S
+  search   Search for and list packages in d3.
+              Target = search text (RegExp matching)
+              No target = list all packages unless -w
 
-  report       Report what's installed on clients as of the last recon.
-                     Target = basename, or computer name unless -w
-                     Optional --type can be installed, pilot,
-                     deprecated, frozen, or receipts. Defaults to installed.
+              If text matches any basenames, packages
+              for the basenames are listed
 
-  config       Set up server info and default values for d3admin.
-                     Target = all, jss, db, dist, workspace, pkg-id-prefix
-                     Defaults to all
-                     Runs 'all' automatically on first run.
-
-  help         Show this help. Use -H for extended help.
+              If text machines any computer group names
+              packages scoped by the groups are listed
+              (auto-install or excluded)
 
 
+  report   Report about d3 receipts or puppies on computers.
+             Target = basename, or computer name unless -w
+
+  config   Set up server info and default values for d3admin.
+             Target = all, jss, db, dist, workspace,
+             pkg-id-prefix or display. Defaults to all
+
+             Using 'display' prints out the current admin config settings.
+
+             Runs 'all' automatically on first run.
+
+  help     Show this help. Use -H for extended help.
+
+
+NOTE: Any action that requires stored passwords will prompt for your
+keychain password if your login keychain is currently locked.
 
 === Options ===
 
@@ -97,6 +114,10 @@ General:
 
   -H, --help                         Show this help text
 
+  -D, --debug                        Show LOTS of debugging info about whats
+                                       happening. If there's a Ruby error,
+                                       show the backtrace. Useful when reporting
+                                       problems.
 
 Action add:
 
@@ -114,7 +135,7 @@ Action add:
   -s, --source-path <path>             Path to a .pkg, .dmg, or root-folder
                                        from which to build one
 
-  -D, --dmg                          When building from a root folder, build
+  --dmg                          When building from a root folder, build
                                        a .dmg, rather than the default .pkg
 
   --preserve-owners                  When building .pkgs, keep the ownership of
@@ -122,12 +143,12 @@ Action add:
                                        the OS set ownership to standards based
                                        upon where items are installed.
 
-  -p, --pkg-id-prefix <pfx>          When building .pkgs, prepend this to the
-                                       basename to get the apple pkg-identifier
-                                       e.g. 'com.pixar.d3' gives the identifier
-                                       'com.pixar.d3.foo' for basename 'foo'
-                                       This value will be stored between uses of
-                                       d3admin and used as default thereafter
+  -p, --pkg-id <pkgid>               When building .pkgs, the apple package
+                                       identifier, e.g. 'com.mycompany.app'
+                                       Defaults to a prefix, plus the basename.
+                                       The prefix is either the the apple_pkg_id_prefix
+                                       setting from the d3admin config, or
+                                       'd3'
 
 Action add and edit:
 
@@ -175,7 +196,7 @@ Action add and edit:
 
   -g, --auto-groups <groups>        Comma-separated list of JSS computer groups
                                        whose members get this pkg automatically.
-                                       Use '#{D3::STANDARD_AUTO_GROUP}'
+                                       Use 'standard'
                                        to install on all machines.
                                        Use "n" for 'none'.
 
@@ -189,16 +210,16 @@ Action add and edit:
                                        If a match is found at install time,
                                        prevents installation. Use "n" for 'none'
 
-  -R, --reboot                       Reboot is required after install,
-                                       shows puppies!
-                                       Default is to not require reboot
-
-  -F, --remove-first                 Uninstall older versions before installing
-                                       this one, if they are removable.
-                                       Default is to install over the top
+  -R, --reboot <y/n>                 Reboot is required after install.
+                                       (PuppyTime!)
+                                       Default is 'n'
 
   -u, --removable <y/n>              Can this package be uninstalled?
-                                       Default is y
+                                       Default is 'y'
+
+  -F, --remove-first  <y/n>          Uninstall older versions before installing
+                                       this one, if they are removable.
+                                       Default is 'n'  (installs over the top)
 
   -o, --oses <oses>                  Comma-separated list of OS version to allow
                                        installation of this package.
@@ -218,9 +239,9 @@ Action add and edit:
                                        and expiration must be allowed in the
                                        client config.
 
-   --expiration-path <Path>          The path to the app the must be used within
-                                       the expiration period to avoid being
-                                       uninstalled
+  -P, --expiration-path <path>       The path to the executable the must be used
+                                       within the expiration period to avoid
+                                       being uninstalled
 
 Action delete:
 
@@ -232,35 +253,25 @@ Action delete:
                                        it from d3
 
 
-Action show:
+Action search:
 
-  -S, --scoped-groups                When using 'auto' or 'excluded' with the
-                                       'show' action, one or more JSS computer
-                                       groups (comma-separated) to report on.
+  -S, --status <status>              Limit the packages listed to those with
+                                       the given status. Can be used multiple
+                                       times to see multiple statuses.
 
 Action report:
 
-  --type <report type>               The type of report to generate about the
-                                     target(s). One of:
-                                       'pilot' - clients piloting the target
-                                       'deprecated' - clients with old editions
-                                          of the target installed
-                                       'frozen' - clients with frozen editions
-                                          of the target installed
-                                       'installed' - clients with any edition
-                                          of the target installed
-                                       'computer' - all d3 packages installed
-                                          on target computer
-                                     Default is 'installed'
+  -S, --status <status>              Limit the receipts listed to those with
+                                       the given status. Can be used multiple
+                                       times to see multiple statuses.
+
+  -z, --frozen                       Limit the receipts listed to frozen ones.
+
+  -q, --queue                        Report computer puppy queues rather than
+                                       receipts.
+
+  --computer                         The target of the report is a computer name
+                                        so don't look for matching basenames
+
+             
 ```
-
-## EXAMPLES
-See [the d3admin manual](Admin.md)
-
-## SEE ALSO
-[d3](d3.md), [The d3admin manual](Admin.md), [puppytime](puppytime.md), [d3helper](d3helper.md)
-
-## AUTHORS
-d3admin was written by Chris Lasell at Pixar Animation Studios \<[chrisl@pixar.com](mailto:chrisl@pixar.com)\>
-
-## COPYRIGHT
