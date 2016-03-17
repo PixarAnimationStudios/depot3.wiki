@@ -1,5 +1,18 @@
 # Welcome to d3 
 
+* [What is d3?](#what-is-d3)
+* [History](#history)
+* [Basic vocabulary](#basic-vocabulary)
+  * [Basename](#basename)
+  * [Version](#version)
+  * [Revision](#revision)
+  * [Edition](#edition)
+  * [Package](#package)
+  * [Receipt](#receipt)
+  * [Status](#status)
+  * [Puppytime!](#puppytime)
+
+
 ## What is d3?
 
 d3 is a package deployment and patch management system for OS X that enhances the 

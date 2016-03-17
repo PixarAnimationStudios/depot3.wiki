@@ -2,6 +2,15 @@
 
 d3 uses other parts of Casper to make its life better. Here are the Casper entities you might want to use to make d3 more useful.
 
+* [Automatic syncing with a policy](#automatic-syncing-with-a-policy)
+* [A puppytime notification policy](#a-puppytime-rnotification-policy)
+* [A puppytime logout policy](#a-puppytime-logout-policy)
+* [A puppytime reboot policy](#a-puppytime-reboot-policy)
+* [A post-expiration policy](#a-post-expiration-policy)
+* [The admin 'make live' script](#the-admin-make-live-script)
+* [The client receipts extension attribute](#the-client-receipts-extension-attribute)
+* [The client puppy queue extension attribute](#the-client-puppy-queue-extension-attribute)
+
 
 ## Automatic syncing with a policy
 If you're ok with d3 sync happening once a day or less, then you could use a policy to do it. Just create an ongoing policy scoped to all computers that runs the command `d3 sync`
@@ -15,12 +24,6 @@ jamf checkJSSConnection -randomDelaySeconds 3600 && d3 sync
 In this case, the sync won't even happen if the JSS isn't available.
 
 
-## A puppytime logout policy
-
-This policy is somewhat required, or if not, you'll have to use your own method of executing puppytime at logout.
-
-This policy should be triggered by logout, and should run the command `puppytime`.  The puppytime command will exit very quickly if there are no puppies in the queue. If there are, any, it will start the process with the opt-out window.
-
 ## A puppytime notification policy
 
 This policy should be triggered by a custom trigger, which is saved in the d3.conf file. When something's added to the puppy-queue, and the last notification was not too recent, the policy will be triggered. 
@@ -28,6 +31,12 @@ This policy should be triggered by a custom trigger, which is saved in the d3.co
 The policy can do anything you'd like to notify the user about the updates available at logout. During policy execution, the environment variable D3_NOTIFYING_PUPPIES is set and contains a space-separated list of the editions to be installed.
 
 The d3helper tool can be used to display a jamfHelper HUD window with the notification. Just run the command: `d3helper --display-puppy-notification` 
+
+## A puppytime logout policy
+
+This policy is somewhat required, or if not, you'll have to use your own method of executing [puppytime](Client#puppytime) at logout.
+
+This policy should be triggered by logout, and should run the command `puppytime`.  The puppytime command will exit very quickly if there are no puppies in the queue. If there are, any, it will start the process with the opt-out window.
 
 ## A puppytime reboot policy
 
@@ -39,7 +48,7 @@ This policy should be run by a custom trigger, which is put into the d3.conf fil
 
 If you use a puppytime reboot policy - the policy **MUST** perform the reboot - puppytime will not do so if it sees a policy set in the configuration.
 
-## A post-expiration policy
+## A post-[expiration](Client#expiration) policy
 
 If you use the expiration feature, then after any packages are expired during a sync, d3 can trigger a policy if one is set in the d3.conf file. 
 
@@ -61,7 +70,7 @@ During script execution, these environment variables are set, and the script can
 - D3\_MAKE\_LIVE\_AUTO_GROUPS: the auto-groups, as a comma-sepated string
 - D3\_MAKE\_LIVE\_EXCL_GROUPS: the excluded groups, as a comma-separated string.
 
-## The client receipts extension attribute.
+## The client receipts extension attribute
 
 If you'd like to gather data about the d3 receipts installed on your managed computers, and enhance the reporting about them in `d3admin report` then you'll want this extentsion attribute. 
 

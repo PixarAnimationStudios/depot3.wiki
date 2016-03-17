@@ -1,5 +1,20 @@
 # d3 Administration
 
+* [d3admin utility](#d3admin-utility)
+  * [walkthru](#walkthru)
+  * [command-line](#command-line)
+* [Adding packages](#adding-packages)
+  * [Importing existing Casper packages](#importing-existing-casper-packages)
+* [Editing packages](#editing-packages)
+* [Making packages live](#making-packages-live)
+  * [Auto-cleaning](#auto-cleaning)
+  * [Make-live script](#make-live-script)
+* [Deleting packages](#deleting-packages)
+* [Searching for packages](#searching-for-packages)
+* [Client reports](#client-reports)
+* [Environment](#environment)
+
+
 ## d3admin utility
 
 d3admin is a command-line tool for working with [packages](Packages) in d3. Admins who maintain d3 packages will use it to [add](#add), [edit](#edit), and [delete](#delete) packages, [make them live](#making-packages-live) [search](#search) for them on the server,  and get [reports](#report) about receipts on client computers.
@@ -186,7 +201,7 @@ The options --status, --frozen, and --queue also work with --computers, so
 will show the frozen receipts on computers named pricklepants and daisy.
 
 
-## ENVIRONMENT 
+## Environment 
 
 While d3 is running, the following environment variables may be set. These can be used by scripts (which can be run by policies) to determine the state of d3's world while they're running.
 

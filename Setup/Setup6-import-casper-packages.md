@@ -1,9 +1,9 @@
 # Importing existing Casper packages into d3
 
 
-Now that you've added a package that wasn't in the JSS, let's import one that's already there.
+Now that you've added a package that wasn't in the JSS, let's [import](Admin#importing-existing-casper-packages) one that's already there.
 
-Importing is just like adding, except you must provide the --import <pkg> option, or else d3admin thinks you're just doing a normal add. The <pkg> can be the id number or display-name of any package in the JSS, that isn't already in d3.
+Importing is just like adding, except you must provide the --import <pkg> option, or else d3admin thinks you're just doing a normal add. The <pkg> can be the id number or display-name of any package in the JSS that isn't already in d3.
 
 As with adding a fresh package, you can use walkthru mode, or provide everything on the command-line. Heres walkthru:
 

@@ -8,6 +8,12 @@ Working with receipts on a managed computer is done with the [d3 command-line ut
 
 Admins can generate reports about receipts on computers using [d3admin](Admin#d3admin)
 
+* [Status](#status)
+* [Updating receipts](#updating-receipts)
+* [Freezing](#freezing)
+* [Reports](#reports)
+
+
 ## Status
 
 Like [packages](Packages#status), receipts have a status. Their status is tied to that of the package with the same [edition](Welcome#edition) and is updated at [sync time](Client#syncing) if the package's status has changed. 
@@ -46,7 +52,7 @@ In either case, the receipt can't be uninstalled using the normal process (which
 If that fails, or if the package was a .dmg, the d3 receipt can be removed using the --force option with [`d3`](Client#d3-command-line-utility). 
 
 
-## Updating of receipts
+## Updating receipts
 
 During a [`d3 sync`](Client#syncing), the receipts on the local machine are updated to match their packages on the server. Here's what gets updated: 
 

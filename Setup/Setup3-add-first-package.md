@@ -2,11 +2,11 @@
 
 ## Configuring d3admin
 
-The d3admin utility should be installed in the bin directory of your system-wide gem home (/Library/Ruby/Gems/2.0.0/bin), and you may (should) have symlinked it from /usr/local/
+The d3admin utility should be installed in the bin directory of your system-wide gem home (e.g. /Library/Ruby/Gems/2.0.0/bin), and you may (should) have symlinked to it from /usr/local/
 
 d3admin can never be run as root. It runs as the user of the terminal process, who is expected to be a d3 administrator.
 
-The config process will store read-write credentials for d3 in that users keychain, and d3admin will later retrieve them from there as needed. If d3admin finds them missing, it will re-prompt for them.
+The config process will store read-write credentials for d3 in that user's keychain, and d3admin will later retrieve them as needed. If d3admin finds them missing or invalid, it will re-prompt for them.
 
 Other persistent settings are store in your local d3admin prefs file.
 
@@ -107,7 +107,7 @@ with global default values
 Which to change? (1-21, x=done, ^c=cancel):
 ```
 
-Type a number to change that value. See [Packages](Packages) for definitions of all the settings.
+To change a value, enter its number. See [Packages](Packages) for definitions of all the settings.
 
 You must provide a source for the new package, so for item 21, enter the path the the .pkg or .dmg  you're using to test with.
 

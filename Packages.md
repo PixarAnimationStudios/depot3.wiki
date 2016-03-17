@@ -6,6 +6,22 @@ A d3 package has all the attributes of a Casper package. This page describes the
 
 For info about installing packages on client computers, see [Installing Packages](Client#installing-packages). For info about adding, editing, and deleting packages, see [d3admin](Admin#d3admin).
 
+* [Status](#status)
+* [Package properties](#package-properties)
+  * [Description](#description)
+  * [Scoping](#scoping)
+     * [Auto groups](#auto-groups)
+     * [Excluded groups](#excluded-groups)
+  * [Pre- and Post scripts](#pre-and-post-scripts)
+     * [Exit status 111 on pre- scripts](#exit-status-111-on-pre-scripts)
+  * [Prohibiting process](#prohibiting-process)
+  * [Removable](#removable)
+  * [Remove first](#remove-first)
+  * [Reboot (PuppyTime!)](#reboot-puppytime)
+  * [OS limitations](#os-limitations)
+  * [Expiration](#expiration)
+  
+  
 ## status
 As a package spends time in d3, its status will change.
 

@@ -32,7 +32,7 @@ Make a copy of the example ruby-jss config file located in the "data" folder of 
 Open up your copy of ruby-jss.conf.example, and **read through it**, adding values as appropriate.  
 
 **IMPORTANT:**  This is where you'll put the **read-only** account names you created in 
-["Preparing the servers"](Setup-server-prep.md)
+["Preparing the servers"](Setup-server-prep)
 
 When finished, put your edited copy into /etc/ruby-jss.conf.  You'll also eventually be distributing this file to all your client computers.
 
@@ -45,9 +45,9 @@ In the d3 support folder you'll find an example d3 config file, d3.conf.example.
 
 Then **read through it**, adding values as appropriate.  
 
-For some useful basic vocabulary, see [The d3 wiki](https://github.com/PixarAnimationStudios/depot3/wiki#basic-vocabulary)
+For some useful basic vocabulary, see [the Welcome page](../Welcome#basic-vocabulary)
 
-**IMPORTANT:**   Credentials for read-write access will be dealt with in [Setup-d3admin](Setup-d3admin.md)
+**IMPORTANT:**   Credentials for read-write access will be dealt with in [Configuring d3admin](Setup3-add-first-package#configuring-d3admin)
 
 When finished, put your edited copy into /etc/d3.conf.  You'll also eventually be distributing this file to all your client computers.
 

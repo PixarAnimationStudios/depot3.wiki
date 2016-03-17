@@ -1,12 +1,12 @@
 # Sync and Auto Updates
 
-The primary goal of d3 is to automatically deploy updates and patches to installed packages.  d3 does this during the 'sync' process.
+The primary goal of d3 is to automatically deploy updates and patches to installed packages.  d3 does this during the '[sync](../Client#syncing)' process.
 
 Lets test it out. 
 
 First we need to add a new version of our package to d3. For testing you can use the same source .pkg or .dmg that you used in [Adding your first package](Setup3-add-first-package)
 
-This time, lets use d3admin in command-line mode rather than walkthru mode.  There are many options available to set the properties of the new package from the command-line, but since the package will inherit properties from the earlier one, we will only use a few:
+This time, lets use d3admin in [command-line](Admin#command-line) mode rather than walkthru mode.  There are many options available to set the properties of the new package from the command-line, but since the package will inherit properties from the earlier one, we will only use one:
 
 ```
 % d3v3admin add firsttest  --source-path /Users/chrisl/dev/d3roots/MyTestPkg.pkg 
@@ -58,7 +58,7 @@ Done!
 To pilot it, run 'sudo d3 install firsttest-1-2' on a test machine.
 To make it live, run 'd3admin live firsttest-1-2' on your machine.
 ```
-You can now use `d3admin show` to see that it's on the server and in pilot:
+You can now use `d3admin search` to see that it's on the server and in pilot:
 
 ```
 #------' ' next, 'b' prev, 'q' exit, 'h' help ------
@@ -86,7 +86,7 @@ Done!
 New installs of basename 'firsttest' will get 1-2
 Existing installs will be updated at the next d3 sync.
 
-% d3v3admin show
+% d3v3admin search
 #------' ' next, 'b' prev, 'q' exit, 'h' help ------
 # All packages in d3
 # Edition     Status     Added      By        Released   By        
@@ -112,6 +112,6 @@ Finished sync
 
 Updated!
 
-The `d3 sync` command can be run at any time by an admin who wants to get things in sync.  However it's power comes from running it automatically at a decent interval, either with a Casper policy or a LaunchDaemon installed on the client computers.
+The [`d3 sync`](../Client#syncing) command can be run at any time by an admin who wants to get things in sync.  However it's power comes from running it automatically at a decent interval, either with a Casper policy or a LaunchDaemon installed on the client computers.
 
 
