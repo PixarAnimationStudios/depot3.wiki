@@ -139,7 +139,7 @@ This is the casper 'Operating System Requirement' setting. It is enhanced by the
 
 Expiration is d3's ability to automatically uninstall packages that haven't been used in some time. When an installed package expires, it is automatically uninstalled during a [sync](Client#syncing).
 
-For details about how expiration happens, see [here](Client#expiration)
+For details about how expiration happens, see [Client - expiration](Client#expiration)
 
 Packages have two attributes related to expiration:
 

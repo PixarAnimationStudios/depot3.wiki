@@ -17,7 +17,7 @@ Like [packages](Packages#status), receipts have a status. Their status is tied t
 
 Receipts that are newer than the currently [live](Packages#live) package for their [basename](Welcome#basename) have the status 'pilot'.
 
-A receipt that's in pilot is skipped during a [`d3 sync`](Client#syncing) so it won't get any automatic updates if another edition is made live. However, if the matching package becomes live, so will the receipt. 
+A receipt that's in pilot is ignored during a [`d3 sync`](Client#syncing) so it won't get any automatic updates if another edition is made live. However, if the matching package becomes live, so will the receipt. 
 
 ##### live
 
@@ -29,6 +29,8 @@ A live receipt indicates that the item installed is the currently default [editi
 A deprecated receipt means that a newer [edition](Welcome#edition) of the basename has been made [live](Packages#live) on the server. This computer will get that newer edition at the next [sync](Client#syncing), unless the deprecated receipt is [frozen](#freezing).
 
 ##### skipped
+
+If a piloted receipt becomes skipped, it still will not be updated during a sync. The admin who piloted it is responsible for making sure test machines are taken out of pilot as needed. See [Client - piloting](Client#piloting).
 
 ##### missing 
 A missing receipt is one where either...

@@ -2,6 +2,20 @@
 
 A d3 client is a computer managed by Casper, that uses d3 to do local package management. It's also the command-line tool called `d3` used for installing d3 packages, and working with receipts on the computer. 
 
+* [The d3 command-line utility](#d3-command-line-utility)
+* [Receipts](#receipts)
+* [Installing Packages](#installing-packages)
+  * [Piloting](#piloting)
+  * [Conditional Installs and Uninstalls](#conditional-installs-and-uninstalls)
+  * [Uninstalling](#uninstalling)
+* [Syncing](#syncing)
+* [Scoping](#scoping)
+* [Force](#force)
+* [Expiration](#expiration)
+  * [d3RepoMan](#d3repoman)
+* [PuppyTime](#puppytime)
+
+
 ## d3 command-line utility
 
 The `d3` command is the heart of d3 and us used for [piloting](#piloting), [installing](#installing-packages), [uninstalling](#uninstalling), [syncing](#syncing), and generating various lists and info. Use [`d3 help`](d3_help) to see the usage summary. Other than showing the help, d3 must be used with root privileges. 
@@ -19,7 +33,7 @@ For a summary of all actions, targets, and options, see the [d3 Help Summary](d3
 
 ## Receipts
 
-d3 keeps track of what's installed by maintaining a set of [receipts](Receipts) locally. These receipts are separate from the JSS package receipts, and also different from the Apple package receipt system available via `pkgutil`. A d3 receipt stores all info needed to work with the package after installation. 
+d3 keeps track of what's installed by maintaining a set of [receipts](Receipts) locally. These receipts are separate from the JSS package receipts, and also different from the Apple package receipt system available via `pkgutil`. A d3 receipt stores all info needed to work with the package after installation. For details about how receipts work, see the [Receipts page](Receipts).
 
 
 ## Installing packages
@@ -36,133 +50,163 @@ In order to install a pacakge, d3 needs to know the name of a non-root 'admin' w
 
 In order to test a package before it's made [live](Pacakge#status), you can install it on a test machine by specifying its [edition](Welcome#edition): `d3 install <edition>` 
 
-d3 will then install that package and it's receipt will be marked as a [pilot](Receipts#status) 
+d3 will then install that package and it's receipt will have the status ['pilot'](Receipts#status).
 
-While a receipt is in pilot, the [sync](#sync) process will stop auto-updating that basename. The only exception to this is when the edition being piloted becomes live, in which case the receipt for the pacakge is modified to reflect that, and the package is no longer in pilot.
+Since a pilot package can only be installed intentionally by an admin, d3 will never attempt to automatically interfere with that installation.  This is true even if the receipt becomes [skipped](Pacakge#skipped).
 
-If a receipt is in pilot on some machine, and some other, newer package becomes live, the receipt becomes [skipped](Receipts#skipped) that machine will _never_ get any new version of the basename until someone uninstalls the receipt, or manually installs the live one with [force](#force). 
+While a receipt's status is pilot or skipped, the [sync](#syncing) process will stop auto-updating that basename. The only exception to this is when the edition being piloted becomes [live](Pacakge#live), in which case the receipt is modified to reflect that, and is no longer in pilot.
 
-It is ultimately the responsibility of the admin doing the piloting to ensure clients are depiloted as needed. To help with this, [d3admin](#d3admin) can generate reports of clients that are piloting packages.
+It's ultimately the responsibility of the admin doing the piloting to ensure clients are depiloted as needed. To help with this, [d3admin](#d3admin) can generate reports of clients with pilot or skipped receipts.
 
-### conditional installs
+To de-pilot a receipt:
 
-See [pre- and post- scripts](#pre-and-post-scripts) for a discussion of conditional installs and uninstalls, as well as the special meaning of scripts exiting with status 111.
+* [Make the piloted edition live](Admin#making-a-package-live), then run `d3 sync`
+* [Uninstall it](#uninstalling)
+* [Force install](#force) the live edition of the basename
 
+### Uninstalling
 
-### uninstalling
+If a receipt is marked as [removable](Packages#removable), then `d3 uninstall <basename>` will uninstall it. If it is not removable, then it can't be uninstalled, even with [force](#force).
 
-If a package is marked as removable, then `d3 uninstall basename` will uninstall it.  To uninstall pilots, you must use `d3 depilot basename`
+Uninstalling will first attempt to use the `jamf uninstall` command, which deletes the files listed in the packages index. (All d3 packages are indexed in Casper automatically when they are added).  
 
+If the receipt is marked as [missing](Receipts#missing), or the JSS isn't available, and force is used, d3 will use the Apple package receipt to find the index, if the installer was a .pkg. If it was a .dmg, and force was used, no index is available, but the d3 and JAMF receipts will be deleted.
 
-## syncing
+### Conditional installs and uninstalls
+
+While .pkg installers might have internal pre- and post- install scripts, .dmg installers do not.  Also, while Casper policies can run Casper scripts before and after package (un)installation, the process can't easily be stopped if the pre- script fails.
+
+d3 provides pre- and post-install, and pre- and post-remove scripts. If the pre-install or pre-remove scripts fail, the un/installation won't happen.
+
+These scripts are just Casper scripts, and under the hood, they are run via the `jamf runScript` command.
+
+See [Packages - pre- and post- scripts](Packages#pre-and-post-scripts) for a discussion of conditional installs and uninstalls, as well as the special meaning of pre- scripts exiting with status 111.
+
+## Syncing
 
 Syncing is the heart of d3's automation. When the command `d3 sync` is run on a client, these things happen:
 
-* Receipts are updated if needed
+* Receipts are updated
 
-  If any changes were made to packages on the server, which affect the package as installed on the client,
-  those changes are updated in the receipt on the client. Such changes include removability, expiration path,
-  expiration period, etc.
+  Any applicable changes that have been made to the matching packages on the server, are updated in the receipt. See [Receipts - Updating of receipts](Receipts#updating-of-receipts)
+  
+  One of the things updated is the receipts status. This means that if a receipt is in pilot, and the matching package becomes live, the receipt becomes live also, and is once again able to be auto-updated.
 
-  See also: [receipt](#receipt)
+* Auto-updating happens
 
-* Pilots are 'enlivened' if needed.
-
-  If some package is installed as a pilot, and that exact edition becomes live, then the receipt for
-  the pilot installation will be updated to show that the package is now live, without needing
-  to re-install the package.
-
-  See also: [piloting](#piloting)
-
-* Installed basenames are updated, if needed
-
-  For all installed non-pilot packages, if the currently-live edition for that basename is newer
-  than the installed edition, the new one is installed. If the new one is set to uninstall older versions
-  first, then the existing one will be uninstalled just before the new one is installed.
+  For all installed non-pilot receipts, if the currently-live edition for that basename is newer, the update is installed. This is the core function of d3 - the automatic installation of new versions of things when they are released on the server.
 
 * New scoped packages are installed
 
-  Any newly-available live package on the server which has one of this machine's groups in its auto-groups list, is
-  installed. This could happen because a new basename became live, or because the auto-groups for a package
-  changed, or because the machines group memberships have changed.
+  Any newly-available live package on the server, which has one of this machine's groups in its auto-groups list, is installed. This could happen because a new basename became live, or because the auto-groups for a package changed, or because the machine's group memberships have changed.
 
-  See also: [auto groups](auto groups)
+  See also: [auto groups](Packages#auto-groups)
 
 * Expiration happens
 
-  All receipts are compared to current d3RepoMan data to see if expiration should happen. If so, the
-  package us uninstalled and any expiration policies defined are executed.
+  If a receipt is [exprirable](#expiration) and all the conditions are correct, the receipt is uninstalled
 
-  See also: [expiration](#expiration)
+Syncing is controlled by a launchd job or Casper policy to run at regular intervals, but can be run manually any time with `d3 sync`. 
 
-Syncing is controled by a launchd job to run at regular intervals, but can be run manually any time with `d3 sync`. 
+### Freezing
 
+Receipts can be [frozen](Receipts#freezing) so that they don't auto-update during sync. This is useful for developers who want to hold a group of clients at a deprecated edition for some time, while making a newer edition live for everyone else. 
 
-## scoping
+To freeze a receipt, use `d3 freeze <basename>`
 
-d3 itself provides basic scoping via the [auto-groups](#auto-groups) and [excluded-groups](#excluded-groups). This can handle most of the scoping needs for most packages. 
+## Scoping
+
+d3 itself provides basic scoping via a package's [auto-groups](Pacakges#auto-groups) and [excluded-groups](Packages#excluded-groups). This can handle most of the scoping needs for most packages. 
 
 If more complex scoping is needed, one method is to assign no auto- or excluded-groups, and use a fully-scoped Casper policy to perform the ['d3 install'](#installing) command.
 
 
-## force
+## Force
 
-The --force/-f option to d3 causes it to do many things that it wouldn't normally do. 
+The --force option to d3 causes it to do many things that it wouldn't normally do. 
 
 For example, if a package is excluded for one of the machine's groups, it can still be installed or piloted with --force. 
 
-Excluded packages normally don't show up in the list of available packages, but --force will cause all packages to be listed.
+Excluded packages normally don't show up in the list of pacakges available for a computer with `d3 list-available`. Using --force will cause all live packages to be listed. 
+
+There are some things d3 can't do, even with force: 
+
+* Installing on an OS not in the list of allowed OS's for the package
+* Installing on a CPU type not allowed by the package 
+* Uninstalling a non-removable receipt
 
 
 
-## d3RepoMan
+## Expiration 
 
-d3RepoMan is a background process that locally records a timestamp every time an application comes to the foreground in the machine's UI. It is required to use d3's [expiration]#(expiration) feature, and it allows the use of that feature without turning on Casper's 'application usage logging', which stores that data on the server. 
+Expiration is d3's ability to uninstall software automatically when it hasn't been used in some period of time. Expirations happen during [sync](#syncing). From d3's perspective 'used' means 'brought to the foreground in a console session'.
 
-The process is launched by a machine-wide Launch Agent, and runs as the user logged in. It writes a different plist for each user in the directory /Library/Application Support/d3/Usage.  Those plists are used by the [sync](#sync) process as it performs expirations. 
+Two attributes of Packages and Receipts are related to expiration:
 
+* expiration
 
-## puppytime
+  This is an integer representing the number of days of disuse required before a package is expired. For example, if the expiration is 30, the package will be removed after 30 days of disuse. Setting the expiration to zero (the default) means the package never expires.
 
-Some packages require a reboot after they are installed. d3 handles these using a system called 'puppytime' - a name inherited from a tool used by Pixar to automate such installations long before d3 was written. The original tool would display a slide-show of cute puppy images while the installation(s) were happening, after logout and before reboot.
+* expiration_path
 
-When d3 'installs' a package requiring reboot, info about the package is added to the 'puppy queue' and a Casper policy of your choice is executed. The policy should somehow notify the user to log out as soon as possible to perform the installs. 
+  This is the path to the executable that must come to the foreground to be counted as "use"
 
-At logout, a process runs which examines the queue, and installs all the packages there, while displaying a slideshow of images. 
+  For example, a package that installs /Applications/Foobar.app, might have  expiration_path of /Applications/Foobar.app/Contents/MacOS/Foobar
 
-The default images that come with d3 are still puppies, however they can be customized easily. 
+Since an erroneous expiration could be very disruptive to the end user, many conditions must be true before a receipt is uninstalled.
 
+* Expirations must be allowed in the d3.conf file.
+* d3 must have a connection to the server, no offline expirations
+* [d3RepoMan](d3repoman) must be running - it must always be running.
+* The usage files maintained by d3RepoMan must exist
+* The usage files maintained by d3RepoMan must have been updated within the last 24 hours. (If nothing's come the the foreground in 24 hours, we assume somethings awry, and wait till the next sync)
+* The receipt must be removable
+* The receipt must have an expiration value greater than zero
+* The last time the expiration path came to the foreground must be more than <expiration> days ago.
+
+### d3RepoMan
+
+d3RepoMan is a background process that records a timestamp every time an application comes to the foreground in the machine's UI. It is required to use d3's [expiration]#(expiration) feature. It allows the use of that feature without turning on Casper's 'application usage logging', which stores the data on the server. 
+
+d3RepoMan is launched at login by a system-wide Launch Agent, and runs as the user logged in. It writes a different plist for each user in /Library/Application Support/d3/Usage/. Those plists are used by the [sync](#syncing) process as it performs expirations to determine when the expiration path was last brought to the foreground. Being in the foreground now counts as 'use' even if there are no timestamps in the usage plists.
+
+### Post-expiration policy
+
+In the [d3.conf](d3.conf.example) file you can specify a Casper policy to run after any receipts are expired. This can be used to notify users or admins, or any other automatic task you'd like to do when things are expired on a computer.
+
+See [Admin - Environment variables](Admin#environment-variables) for how to pass info about the expirations to the policy.
+
+## Puppytime
+
+Some packages require a reboot after they are installed. d3 handles these using a system called 'puppytime' - a name inherited from a tool used by Pixar to automate such installations long before d3 was written. 
+
+The original tool would display a slide-show of cute puppy images while the installation(s) were happening, after logout and before reboot. This let the users know that something was happening, otherwise they would often hard-reboot the computer because they thought it was hung. It also made them smile to see the puppies.
+
+When d3 'installs' a package requiring reboot, info about the package is added to the 'puppy queue' to be installed at the next logout.  If desired, a Casper policy can be triggered when the item is added to the queue, and that policy can notify the user to log out as soon as convenient. 
+
+At logout, another Casper policy runs the command `puppytime`. The puppytime command looks at the queue, and exits immediately if the queue is empty.
+
+If there are items in the queue, an opt-out window is shown, allowing the user a few seconds to abort processing the queue. Once the installations begin, the slideshow begins.
+
+The default images that come with d3 are still puppies, however they can be customized easily. See the [d3.conf](d3.conf.example) file for details about customizing your slideshow.
 
 
 ### puppy queue
 
+Only one edition per basename can be in the puppy queue at a time. If you add a newer edition, it will replace any older one that's already there. However if you try to add an older edition, you'll get an error. Using [force](force) will add the older one regardless.
+
 The contents of the puppy queue can be listed with with `d3 list-queue` and items therein can be removed with `d3 dequeue basename`
 
-## casper policies and scripts used by d3
+### rebooting after puppytime
 
-Several things in d3 can be customised by way of Casper policies. 
+Of course, the whole reason for installing at logout is so the machine can be rebooted after the installs are finished. 
 
-- Packages added to the puppy queue: a policy is triggered to handle notification and any other tasks desired.
+By default, puppytime will reboot the machine using `shutdown -r now`.
 
+However, you can have puppytime run a Casper policy instead. 
 
+This would be useful if you'd like to handle the reboot some other way (such as with an authenticated reboot for FileVaulted computers) or perform some other tasks before the reboot. 
 
+The important thing is that the policy **MUST** reboot the machine. If puppytime sees a policy available, it will run it, but not attempt the reboot itself.
 
-
-### environment variables
-
-([Table of contents](TOC#table-of-contents))
-
-
-Several things must be true before a package is ununstalled:
-
-- The client must have expirations allowed
-- The package must be removable
-- The package must have an expiration > 0
-- The package must have an expiration_path defined
-- The last time the expiration_path came to the foreground must be within the expiration period
-- d3 must be able to connect to the JSS and the database.
-- The expirpation_path cannot be in the list of currently-running processes
-- [d3RepoMan](#d3RepoMan) must be running
-- The usage-tracking plists must be up-to-date
-
-If any of these is not true, the package is not uninstalled.
+WARNING: don't use this policy in places of a post-install script. Its purpose is to reboot the machine regardless of what packages were installed.
