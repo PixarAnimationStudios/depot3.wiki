@@ -10,13 +10,15 @@ d3 and d3admin are command-line tools. You'll be doing all this in a terminal.
 
 ## Installing the depot3 gem
 
-the command `sudo gem install depot3` should install the d3 libraries, the ruby-jss libraries and all other dependencies.
+the command `sudo gem install depot3 -n/usr/local/bin` should install the d3 libraries, the ruby-jss libraries and all other dependencies.
 
-If you store rubygems in non-standard places, you might want to use the --install-dir option. By default, OS X (10.9 and up, which d3 requires) it should end up in 
+**IMPORTANT**: that `-n/usr/local/bin` is required for ElCapitan and higher, and wise for Yosemite and lower.
+
+If you store rubygems in non-standard places, you might want to use the --install-dir option or set the GEM_HOME environment variable. By default, OS X (10.9 and up, which d3 requires) it should end up in 
 
 /Library/Ruby/Gems/2.0.0/(gems/doc/bin..)
 
-Once installed you should be able to access the executables in the bin directory of your system-wide gem home (/Library/Ruby/Gems/2.0.0/bin)
+Once installed you should be able to access the executables in the bin directory of your system-wide gem home (/Library/Ruby/Gems/2.0.0/bin if you don't use something else)
 
 You should leave those there, but symlink to them from elsewhere, like /usr/local/bin or /usr/local/sbin.
 

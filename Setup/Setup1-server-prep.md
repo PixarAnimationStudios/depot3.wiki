@@ -78,7 +78,7 @@ CREATE TABLE `d3_packages` (
   `released_by` varchar(30),
   `remove_first` tinyint(1) DEFAULT '0',
   `revision` int(4) NOT NULL,
-  `status` tinyint(1) DEFAULT 'pilot',
+  `status` varchar(30) DEFAULT 'pilot',
   `version` varchar(30) NOT NULL,
   KEY (`basename`),
   UNIQUE KEY (`package_id`),
