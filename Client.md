@@ -9,6 +9,7 @@ A d3 client is a computer managed by Casper, that uses d3 to do local package ma
   * [Conditional Installs and Uninstalls](#conditional-installs-and-uninstalls)
   * [Uninstalling](#uninstalling)
 * [Syncing](#syncing)
+  * [Freezing](freezing)
 * [Scoping](#scoping)
 * [Force](#force)
 * [Expiration](#expiration)
@@ -113,6 +114,8 @@ Syncing is controlled by a launchd job or Casper policy to run at regular interv
 Receipts can be [frozen](Receipts#freezing) so that they don't auto-update during sync. This is useful for developers who want to hold a group of clients at a deprecated edition for some time, while making a newer edition live for everyone else. 
 
 To freeze a receipt, use `d3 freeze <basename>`
+
+To freeze immediately at install time, `d3 install <basename|edition> --freeze`
 
 ## Scoping
 
