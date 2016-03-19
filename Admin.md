@@ -1,6 +1,6 @@
 # d3 Administration
 
-* [d3admin utility](#d3admin-utility)
+* [d3admin](#d3admin)
   * [walkthru](#walkthru)
   * [command-line](#command-line)
 * [Adding packages](#adding-packages)
@@ -15,7 +15,7 @@
 * [Environment](#environment)
 
 
-## d3admin utility
+## d3admin
 
 d3admin is a command-line tool for working with [packages](Packages) in d3. Admins who maintain d3 packages will use it to [add](#add), [edit](#edit), and [delete](#delete) packages, [make them live](#making-packages-live) [search](#search) for them on the server,  and get [reports](#report) about receipts on client computers.
 

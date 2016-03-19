@@ -1,10 +1,10 @@
 # Sync and Auto Updates
 
-The primary goal of d3 is to automatically deploy updates and patches to installed packages.  d3 does this during the '[sync](../Client#syncing)' process.
+The primary goal of d3 is to automatically deploy updates and patches to installed packages.  d3 does this during the '[sync](Client#syncing)' process.
 
 Lets test it out. 
 
-First we need to add a new version of our package to d3. For testing you can use the same source .pkg or .dmg that you used in [Adding your first package](Setup3-add-first-package)
+First we need to add a new version of our package to d3. For testing you can use the same source .pkg or .dmg that you used in [Adding your first package](Setup-add-first-package)
 
 This time, lets use d3admin in [command-line](Admin#command-line) mode rather than walkthru mode.  There are many options available to set the properties of the new package from the command-line, but since the package will inherit properties from the earlier one, we will only use one:
 
@@ -112,6 +112,6 @@ Finished sync
 
 Updated!
 
-The [`d3 sync`](../Client#syncing) command can be run at any time by an admin who wants to get things in sync.  However it's power comes from running it automatically at a decent interval, either with a Casper policy or a LaunchDaemon installed on the client computers.
+The [`d3 sync`](Client#syncing) command can be run at any time by an admin who wants to get things in sync.  However it's power comes from running it automatically at a decent interval, either with a Casper policy or a LaunchDaemon installed on the client computers.
 
 

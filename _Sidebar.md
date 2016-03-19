@@ -1,5 +1,5 @@
 * [Home](home)
-* [Welcome to d3](Welcome)
+* [Welcome to d3](http://pixaranimationstudios.github.io/depot3/index.html)
 * [Setting up d3](setup/setup)
 * [Packages](Packages)
 * [Receipts](Receipts)

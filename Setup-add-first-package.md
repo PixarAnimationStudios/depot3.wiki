@@ -2,7 +2,7 @@
 
 ## Configuring d3admin
 
-The d3admin utility should be installed in the bin directory of your system-wide gem home (e.g. /Library/Ruby/Gems/2.0.0/bin), and you may (should) have symlinked to it from /usr/local/
+The [d3admin utility](Admin#d3admin) should be installed in /usr/local/bin, if you used the .pkg installer or used `-n/usr/local/bin` with the `gem install` command.
 
 d3admin can never be run as root. It runs as the user of the terminal process, who is expected to be a d3 administrator.
 

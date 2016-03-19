@@ -1,7 +1,9 @@
-# Welcome to d3 
+
+## Welcome
 
 * [What is d3?](#what-is-d3)
 * [History](#history)
+* [Installing d3](#installing-d3)
 * [Basic vocabulary](#basic-vocabulary)
   * [Basename](#basename)
   * [Version](#version)
@@ -11,6 +13,8 @@
   * [Receipt](#receipt)
   * [Status](#status)
   * [Puppytime!](#puppytime)
+* [Documentation](#documentation)
+* [License](#license)
 
 
 ## What is d3?
@@ -42,6 +46,9 @@ It also requires that the the master distribution point be a regular fileshare d
 
 d3 was written for Pixar's environment, which is very simple in comparison with what many other Casper user's have.  That said, part of the reason we've made it open-source is with the hopes that others will be able to improve it, making it useful for a wider range of Casper users.
 
+[(top)](#welcome)
+
+
 ## History
 
 #### depot and d2
@@ -64,6 +71,15 @@ Since then, work has been progressing on the third version of d3 with a goal of 
 
 The JSS module was created specifically as the API connection for d3, but has become useful in it's own right for all of our access to the API. d3 itself took another 18 months before the first upload to [github](https://github.com/PixarAnimationStudios/depot3).
 
+[(top)](#welcome)
+
+
+## Installing d3
+
+To start using d3 with your JSS Take a look at the [Setup Guide](https://github.com/PixarAnimationStudios/depot3/wiki/Setup)
+
+[(top)](#welcome)
+
 ## Basic Vocabulary
 
 The following terms are fundamental to understanding any discussion of d3.
@@ -72,12 +88,16 @@ The following terms are fundamental to understanding any discussion of d3.
 
 A basename in d3 is a word used to identify all packages that install any version of the same thing. Every package has a basename, and will share it with other packages that install the same thing. For example "transmogrifier" could refer to all packages in d3 that install any version of Transmogrifier.app. 
 
-When a basename alone is used to specify a package, it always refers to the currently live package ([see #Status below)](#status) for the basename. 
+When a basename alone is used to specify a package, it always refers to the currently live package ([see Status below)](#status) for the basename. 
+
+[(top)](#welcome)
 
 
 ### Version
 
 Every package also has a version, which is the version of the thing installed by the package. A package that installs Transmogrifier might install version 2.1.2, while another package that installs Transmogrifier might install version 2.2.3. Versions can include any alpha-numeric characters, e.g. "12.5a3", but they can't include spaces, which will be converted to underscores.
+
+[(top)](#welcome)
 
 
 ### Revision
@@ -85,6 +105,8 @@ Every package also has a version, which is the version of the thing installed by
 A package's revision is an integer representing how many times a single version of a basename has been added to d3. 
 
 When Transmogrifier 2.2.3 is added to d3 for the first time, it's revision will be 1.  Later, a problem may be discovered with the .pkg itself, and a new .pkg for version 2.2.3 might be created. When added to d3, the fixed .pkg will have revision 2.
+
+[(top)](#welcome)
 
 ### Edition
 
@@ -94,25 +116,33 @@ For example, there might be three editions of the basename 'transmogrifier' in d
 
 Only one edition of a basename can be installed at a time.
 
+[(top)](#welcome)
+
 ### Package
 
 A package in d3 is a package in Casper. It can be used as any other package in Casper, in policies and Casper Remote (but be careful with that!). When a package is added to d3 (possibly by importing from an existing Casper package), extra data about it is stored in the JSS, which allows for d3's enhanced features. 
+
+[(top)](#welcome)
 
 ### Receipt
 
 A receipt is the on-disk representation of a d3 Package installed onto a client computer. Receipts have basenames, editions, and status, just like packages. Only one receipt per basename can be installed at a time. d3 receipts are stored separately from JAMF receipts and Apple .pkg receipts.
 
+[(top)](#welcome)
+
 ### Status
 
-As a package spends time in d3, its status will change. Here are the statuses and a brief description of each. Receipts update their status from their matching package at every sync. For details about the signifigance of each status, see the full discussion of [packages](Packages) and [receipts](Receipts).
+As a package spends time in d3, its status will change. Here are the statuses and a brief description of each. Receipts update their status from their matching package at every sync. For details about the signifigance of each status, see the full discussion of [packages](https://github.com/PixarAnimationStudios/depot3/wiki/Packages) and [receipts](https://github.com/PixarAnimationStudios/depot3/wiki/Receipts).
+
+[(top)](#welcome)
 
 ##### pilot
 
-When a package is first added to d3, it's considered to be 'in pilot'. Pilot packages are not yet approved for general deployment, but can be manually installed (i.e. '[piloted](Client#piloting)') on individual machines for testing purposes.
+When a package is first added to d3, it's considered to be 'in pilot'. Pilot packages are not yet approved for general deployment, but can be manually installed (i.e. '[piloted](https://github.com/PixarAnimationStudios/depot3/wiki/Client#piloting)') on individual machines for testing purposes.
 
 ##### live
 
-Once a package has been [piloted](#piloting) and is ready for general deployment, it is released by making it 'live'.
+Once a package has been piloted and is ready for general deployment, it is released by making it 'live'.
   
 There can only be one live package per [basename](#basename) at a time, and using a basename to refer to a package will always yield the currently live one (if any). 
 
@@ -126,7 +156,9 @@ A package that is older than the currently live one for its basename, but was ne
   
 ##### missing
 
-A package that is still listed in d3, but has been removed from Casper.  Or, a [receipt](receipts) who's the matching package has status 'missing', or no longer exists in d3.
+A package that is still listed in d3, but has been removed from Casper.  Or, a [receipt](https://github.com/PixarAnimationStudios/depot3/wiki/Receipts) who's the matching package has status 'missing', or no longer exists in d3.
+
+[(top)](#welcome)
 
 ### PuppyTime!
 
@@ -150,6 +182,39 @@ or
 
 - run a policy which will reboot the machine (and possibly do other things first)
 
-## Getting Started
+[(top)](#welcome)
 
-To start using d3 with your JSS Take a look at the [Setup Guide](Setup)
+## Documentation
+
+The [GitHub project wiki](https://github.com/PixarAnimationStudios/depot3/wiki) has the full documentation for Casper administrators who want to use d3.
+
+The Ruby module documentation for both [d3](http://www.rubydoc.info/gems/depot3), and [ruby-jss](http://www.rubydoc.info/gems/ruby-jss) are available for developers who wish to contribute, or just use the modules for their own projects.
+
+[(top)](#welcome)
+
+## License
+
+Copyright 2016 Pixar
+
+Licensed under the Apache License, Version 2.0 (the "Apache License")
+with the following modification; you may not use this file except in
+compliance with the Apache License and the following modification to it:
+
+Section 6. Trademarks. is deleted and replaced with:
+
+  6\. Trademarks. This License does not grant permission to use the trade
+  names, trademarks, service marks, or product names of the Licensor
+  and its affiliates, except as required to comply with Section 4(c) of
+  the License and to reproduce the content of the NOTICE file.
+
+You may obtain a copy of the Apache License at
+
+   [http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the Apache License with the above modification is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied. See the Apache License for the specific
+language governing permissions and limitations under the Apache License.
+
+[(top)](#welcome)
