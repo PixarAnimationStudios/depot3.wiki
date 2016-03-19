@@ -20,7 +20,7 @@
 ## What is d3?
 
 d3 is a package deployment and patch management system for OS X that enhances the 
-Casper Suite from [JAMF Software LLC](http://www.jamfsoftware.com/). It was created by Pixar Animation Studios.
+Casper Suite from [JAMF Software](http://www.jamfsoftware.com/). It was created by Pixar Animation Studios.
 
 d3 adds these capabilities and more to Casper's package handling:
 
@@ -112,7 +112,7 @@ When Transmogrifier 2.2.3 is added to d3 for the first time, it's revision will 
 
 The edition is a combination of basename, version, and revision of a package, joined by hyphens. It is a unique identifier for each package in d3.
 
-For example, there might be three editions of the basename 'transmogrifier' in d3 at the same time:  transmogrifier-2.1.2-1, transmogrifier-2.1.2-2, and transmogrifier-2.2.3-1. When specifying any package that isn't live ([see #Status below)](#status), the edition is used to identify it.
+For example, there might be three editions of the basename 'transmogrifier' in d3 at the same time:  transmogrifier-2.1.2-1, transmogrifier-2.1.2-2, and transmogrifier-2.2.3-1. When specifying any package that isn't live ([see Status below)](#status), the edition is used to identify it.
 
 Only one edition of a basename can be installed at a time.
 
@@ -138,7 +138,7 @@ As a package spends time in d3, its status will change. Here are the statuses an
 
 ##### pilot
 
-When a package is first added to d3, it's considered to be 'in pilot'. Pilot packages are not yet approved for general deployment, but can be manually installed (i.e. '[piloted](https://github.com/PixarAnimationStudios/depot3/wiki/Client#piloting)') on individual machines for testing purposes.
+When a package is first added to d3, it's considered to be 'in pilot'. Pilot packages are not yet approved for general deployment, but can be manually installed (i.e. 'piloted') on individual machines for testing purposes.
 
 ##### live
 
@@ -156,7 +156,7 @@ A package that is older than the currently live one for its basename, but was ne
   
 ##### missing
 
-A package that is still listed in d3, but has been removed from Casper.  Or, a [receipt](https://github.com/PixarAnimationStudios/depot3/wiki/Receipts) who's the matching package has status 'missing', or no longer exists in d3.
+A package that is still listed in d3, but has been removed from Casper.  Or, a [receipt](#receipt) who's the matching package has status 'missing', or no longer exists in d3.
 
 [(top)](#welcome)
 
@@ -192,12 +192,19 @@ The Ruby module documentation for both [d3](http://www.rubydoc.info/gems/depot3)
 
 [(top)](#welcome)
 
+## CONTACT
+
+[Email the developer](mailto:d3@pixar.com)
+
+[Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/)
+
+
 ## License
 
 Copyright 2016 Pixar
 
 Licensed under the Apache License, Version 2.0 (the "Apache License")
-with the following modification; you may not use this file except in
+with the following modification; you may not use d3 except in
 compliance with the Apache License and the following modification to it:
 
 Section 6. Trademarks. is deleted and replaced with:

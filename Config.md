@@ -2,7 +2,7 @@
 
 * [/etc/ruby-jss.conf](#etcruby-jssconf)
 * [/etc/d3.conf](#etcd3conf)
-* [Casper policies, scripts, and extention attributs](#casper-policies-scripts-and-extension-attributes)
+* [Casper policies, scripts, and extention attributes](#casper-policies-scripts-and-extension-attributes)
   * [Automatic syncing with a policy](#automatic-syncing-with-a-policy)
   * [A puppytime notification policy](#a-puppytime-rnotification-policy)
   * [A puppytime logout policy](#a-puppytime-logout-policy)
