@@ -76,7 +76,7 @@ The JSS module was created specifically as the API connection for d3, but has be
 
 ## Installing d3
 
-To start using d3 with your JSS Take a look at the [Setup Guide](https://github.com/PixarAnimationStudios/depot3/wiki/Setup)
+To start using d3 with your JSS Take a look at the [Setup Guide](https://github.com/PixarAnimationStudios/depot3/wiki/home#table-of-contents)
 
 [(top)](#welcome)
 
