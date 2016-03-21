@@ -13,7 +13,7 @@ For a general overview, and some basic d3-vocabulary, please read the [Welcome P
   * [History](http://pixaranimationstudios.github.io/depot3/index.html#history)
   * [Basic Vocabulary](http://pixaranimationstudios.github.io/depot3/index.html#basic-vocabulary)
 
-* Setting up d3
+* [Setting up d3](Setup)
   1. [Preparing the servers](Setup-server-prep)
   7. [Policies, Scripts, and Extension Attributes](Setup-policies-scripts-eas)
   2. [Installing d3 on your own machine](Setup-install-d3-on-your-mac)
