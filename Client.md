@@ -6,10 +6,10 @@ A d3 client is a computer managed by Casper, that uses d3 to do local package ma
 * [Receipts](#receipts)
 * [Installing Packages](#installing-packages)
   * [Piloting](#piloting)
-  * [Conditional Installs and Uninstalls](#conditional-installs-and-uninstalls)
   * [Uninstalling](#uninstalling)
+  * [Conditional Installs and Uninstalls](#conditional-installs-and-uninstalls)
 * [Syncing](#syncing)
-  * [Freezing](freezing)
+  * [Freezing](#freezing)
 * [Scoping](#scoping)
 * [Force](#force)
 * [Expiration](#expiration)
@@ -116,6 +116,12 @@ Receipts can be [frozen](Receipts#freezing) so that they don't auto-update durin
 To freeze a receipt, use `d3 freeze <basename>`
 
 To freeze immediately at install time, `d3 install <basename|edition> --freeze`
+
+There are three ways to 'unfreeze' a receipt:
+
+* `d3 thaw <basename>`
+* [manually install](Client#installing-packages) any edition of the basename (note if you install a pilot, it'll be in pilot and still won't auto update)
+* [uninstalling](Client#uninstalling) the receipt
 
 ## Scoping
 

@@ -34,6 +34,17 @@ d3 adds these capabilities and more to Casper's package handling:
 
 d3 is written in Ruby and available as a [github project](https://github.com/PixarAnimationStudios/depot3) and a [Ruby gem](https://rubygems.org/gems/depot3/) called 'depot3'. It interfaces with Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
 
+d3 was written to meet Pixar's needs, in our relatively simple Casper environment. Our basic needs include:
+
+* Fully usable from the command-line and scriptable.
+* Ease-of-use for software developers to package, pilot, and deploy their wares.
+* Automatic installation of software based on tags or group membership
+* Automatic updating of installed software.
+* The ability to pilot pre-release software, and disable auto-updating during pilot.
+* Automatic removal of unused software
+
+That said, part of the reason we've made it open-source is with the hopes that others will be able to improve it, making it useful for a wider range of Casper users.
+
 ##### What d3 isn't
 
 d3 makes no attempt to automatically search and retrieve newly-available patches or updates from the internet. It works with packages you provide or create (d3 can build them for you!)
@@ -44,7 +55,6 @@ d3 will not work with Cloud instances of the JSS. It requires MySQL access to th
 
 It also requires that the the master distribution point be a regular fileshare distribution point, not a JDS.  There is minimal support for a cloud-based distribution point for failover access to package installers (the Casper REST API has no access to cloud distribution point data)
 
-d3 was written for Pixar's environment, which is very simple in comparison with what many other Casper user's have.  That said, part of the reason we've made it open-source is with the hopes that others will be able to improve it, making it useful for a wider range of Casper users.
 
 [(top)](#welcome)
 
