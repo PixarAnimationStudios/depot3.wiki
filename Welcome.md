@@ -194,10 +194,8 @@ The Ruby module documentation for both [d3](http://www.rubydoc.info/gems/depot3)
 
 ## CONTACT
 
-[Email the developer](mailto:d3@pixar.com)
-
-[Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/)
-
+* [Email the developer](mailto:d3@pixar.com)
+* [Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/) (@glenfarclas17)
 
 ## License
 

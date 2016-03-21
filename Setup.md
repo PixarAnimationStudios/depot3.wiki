@@ -29,8 +29,7 @@ Here are the steps you'll be taking:
   
 Feedback is encouraged! We've done our best to make this usable for the outside world, but there will no-doubt be hiccups in the beginning.
 
-[Email the developer](mailto:d3@pixar.com)
-
-[Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/)
+* [Email the developer](mailto:d3@pixar.com)
+* [Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/) (@glenfarclas17)
 
 Thank you!

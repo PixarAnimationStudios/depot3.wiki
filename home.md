@@ -6,6 +6,14 @@ The Ruby module documentation for both [d3](http://www.rubydoc.info/gems/depot3)
 
 For a general overview, and some basic d3-vocabulary, please read the [Welcome Page](http://pixaranimationstudios.github.io/depot3/index.html)
 
+Feedback is encouraged! d3 was developed in a closed environment to meet our very specific needs. While it won't be for everyone, we hope others will contribute to making it better and more widely used. 
+
+Here's how to contact us:
+
+* [Email the developer](mailto:d3@pixar.com)
+* [Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/) (@glenfarclas17)
+
+
 ## Table of Contents
 
 * [Welcome to d3](http://pixaranimationstudios.github.io/depot3/index.html)
