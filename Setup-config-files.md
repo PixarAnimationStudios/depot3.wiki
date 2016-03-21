@@ -9,11 +9,10 @@ After editing the files appropriately on your own machine, you'll be [deploying 
 ## ruby-jss.conf for API and Database access
 Make a copy of the ruby-jss.conf.example file. 
 
-If you installed d3 with the .pkg it will be in /etc/
-
-If you installed with "gem install" it will be in the "data" folder of the newly-installed gem. 
-
-(e.g. /Library/Ruby/Gems/2.0.0/gems/ruby-jss-\<version>/data/ruby-jss.conf.example)
+* If you installed d3 with the .pkg it will be in /etc/
+* If you installed with "gem install" it will be in the "data" folder of the newly-installed gem. 
+  
+  (e.g. /Library/Ruby/Gems/2.0.0/gems/ruby-jss-\<version>/data/ruby-jss.conf.example)
 
 Open up your copy of ruby-jss.conf.example, and **read through it**, adding values as appropriate.  
 
@@ -28,9 +27,8 @@ When finished, put your edited copy into /etc/ruby-jss.conf.  You'll also eventu
 
 Make a copy of the d3.conf.example file. 
 
-If you installed d3 with the .pkg it will be in /etc/
-
-If you installed with "gem install" it will be in the [d3 support folder](Setup-install-d3-on-your-mac#the-d3-support-folder) at /Library/Application Support/d3/.
+* If you installed d3 with the .pkg it will be in /etc/
+* If you installed with "gem install" it will be in the [d3 support folder](Setup-install-d3-on-your-mac#the-d3-support-folder) at /Library/Application Support/d3/.
 
 Then **read through it**, adding values as appropriate.  
 
