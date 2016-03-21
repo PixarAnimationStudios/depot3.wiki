@@ -17,7 +17,7 @@
 
 ## d3admin
 
-d3admin is a command-line tool for working with [packages](Packages) in d3. Admins who maintain d3 packages will use it to [add](#add), [edit](#edit), and [delete](#delete) packages, [make them live](#making-packages-live) [search](#search) for them on the server,  and get [reports](#report) about receipts on client computers.
+d3admin is a command-line tool for working with [packages](Packages) in d3. Admins who maintain d3 packages will use it to [add](#add), [edit](#edit), and [delete](#delete) packages, [make them live](#making-packages-live), [search](#search) for them on the server,  and get [reports](#report) about receipts on client computers.
 
 d3admin cannot be run as root, since it needs to know who's doing things to the packages on the server. Also, the authentication credentials for write-access need to be stored in a secure location - your keychain.
 
@@ -75,9 +75,11 @@ The source path is a locally accessible path to one of:
 - a Casper .dmg installer, usually from Composer.app
 - a 'root' folder representing the root of the target computer where the install will happen.
 
-When given a path to a root folder, d3admin will use it to build a simple .pkg installer, or if --dmg is given, a Casper .dmg installer. 
+When given a .pkg or a .dmg, d3admin acts like Casper Admin.app in that it will add the package to Casper (and d3) and upload it to the master distribution point.
 
-In this situation, the workspace folder you chose during config will be used to build the .pkg or .dmg. The --workspace option can be used to specify a different folder.
+When given a path to a root folder, d3admin will use it to build a simple .pkg installer, or if --dmg is given, a Casper .dmg installer. In this sense, it's like a simplified version of Composer.app, combined with Casper Admin.app. If you need to build complex .pkgs with internal scripts and other settings, you should use Composer.app, or some other tool, first, and then add the .pkg with d3admin.
+
+When building packages itself, the workspace folder you chose during d3admin config will be used to build the .pkg or .dmg. The --workspace option can be used to specify a different folder for this run.
 
 See the [d3admin extended help output](d3admin_help) for descriptions of all the command-line options. See [Packages](Packages) for descriptions of the d3-specific package attributes.
 
@@ -121,7 +123,7 @@ Doing this will affect the [statuses](Packages#status) of other packages with th
 
 ### Auto-cleaning
 
-The feature of d3 is enabled with the 'admin\_auto\_clean' value of the  [d3.conf](d3.conf.example) file. When enabled, and a package becomes live:
+This feature of d3 is enabled with the 'admin\_auto\_clean' value of the  [d3.conf](d3.conf.example) file. When enabled, and a package becomes live:
 
 * All older [pilot](Packages#pilot) & [skipped](Packages#skipped) packages with the same basename are deleted from d3 
 * Some or all older [deprecated](Packages#deprecated) packages are also deleted.
@@ -134,7 +136,9 @@ This setting is very handy if you have developers who push many new editions of 
 
 If this script is defined in [d3.conf](d3.conf.example) (admin\_make\_live\_script), it is executed every time a package is made live.
 
-This script is NOT run via the `jamf script` command, and it is NOT run as root. It is run as the user running d3admin, who made the package live. The script can be used to notify other admins, or do any other task you'd like when a package is made live. 
+This script is NOT run via the `jamf runScript` command, and it is NOT run as root. Instead, the script contents are saved into a local temp file, executed, and deleted, all as the user running d3amin.
+
+The script can be used to notify other admins, or do any other task you'd like when a package is made live, just make sure it doesn't need root privileges.
 
 See the [d3.conf](d3.conf.example) file for info about what data is available to the script when it runs.
 
