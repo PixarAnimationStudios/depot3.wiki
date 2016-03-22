@@ -34,7 +34,7 @@ d3 adds these capabilities and more to Casper's package handling:
 
 d3 is written in Ruby and available as a [github project](https://github.com/PixarAnimationStudios/depot3) and a [Ruby gem](https://rubygems.org/gems/depot3/) called 'depot3'. It interfaces with Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
 
-d3 was written to meet Pixar's needs, in our relatively simple Casper environment. Our basic needs include:
+d3 was written to meet Pixar's needs, in our relatively simple Casper environment. Our needs included:
 
 * Fully usable from the command-line and scriptable.
 * Ease-of-use for software developers to package, pilot, and deploy their wares.
@@ -202,7 +202,7 @@ The Ruby module documentation for both [d3](http://www.rubydoc.info/gems/depot3)
 
 [(top)](#welcome)
 
-## CONTACT
+## Contact
 
 * [Email the developer](mailto:d3@pixar.com)
 * [Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/) (@glenfarclas17)
