@@ -125,12 +125,14 @@ Doing this will affect the [statuses](Packages#status) of other packages with th
 
 This feature of d3 is enabled with the 'admin\_auto\_clean' value of the  [d3.conf](d3.conf.example) file. When enabled, and a package becomes live:
 
-* All older [pilot](Packages#pilot) & [skipped](Packages#skipped) packages with the same basename are deleted from d3 
+* Some or all older [pilot](Packages#pilot) & [skipped](Packages#skipped) packages with the same basename are deleted from d3 
 * Some or all older [deprecated](Packages#deprecated) packages are also deleted.
 
 The 'admin\_auto\_clean\_keep\_deprecated' setting of the d3.conf file indicates how many deprecated packages to keep on the server. If auto-clean is turned on, and admin\_auto\_clean\_keep\_deprecated is 3, then at any time there will be no skipped, and 3 deprecated packages in any basename, and when the next edition is made live, the oldest deprecated edition will be deleted.
 
-This setting is very handy if you have developers who push many new editions of a basename every week.
+IF 'admin\_auto\_clean\_keep\_deprecated' is greater than zero, and you set 'admin\_auto\_clean\_keep\_latest\_pilots' to true, then the unreleased packages between the newly-live one and the newly-deprecated one are kept on the server as [skipped packages](Packages#status).
+
+Auto-cleaning is very handy if you have developers who push many new editions of a basename every week.
 
 ### Make-live script
 
