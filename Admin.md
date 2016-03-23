@@ -7,6 +7,7 @@
   * [Importing existing Casper packages](#importing-existing-casper-packages)
 * [Editing packages](#editing-packages)
 * [Making packages live](#making-packages-live)
+  * [Rolling back](#rolling-back)
   * [Auto-cleaning](#auto-cleaning)
   * [Make-live script](#make-live-script)
 * [Deleting packages](#deleting-packages)
@@ -120,6 +121,17 @@ Doing this will affect the [statuses](Packages#status) of other packages with th
 - Any newer packages than this one will remain [pilots](Packages#pilot)
 
 "newer" and "older" depend on when the package was added to d3.
+
+### Rolling back
+
+If you make a skipped or deprecated package live, d3admin will give you a warning when asking for confirmation:
+
+```
+WARNING: You're rolling back to an older edition!
+ALL non-frozen installs of '<basename>' will be downgraded to this edition!
+```
+
+If you procede, then at the next sync, all computers with any edition of the basename installed will get the older edition.  Newer editions on the server, including the previously live one, will become pilots again.
 
 ### Auto-cleaning
 
