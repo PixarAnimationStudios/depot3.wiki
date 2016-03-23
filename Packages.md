@@ -31,8 +31,6 @@ Packages that are newer in d3 than the currently [live](#live) package for their
 
 All packages are pilots when first added to d3. Pilot packages can be manually installed on clients using the [`d3 install`](Client#piloting) command with the package's [edition](Welcome#edition). 
 
-Once installed, the pilot package's basename is skipped during a [`d3 sync`](Client#syncing) so it won't get any automatic updates if another edition is made live. 
-
 ##### live
 
 Once a package has been [piloted](Client#piloting) and is ready for general deployment, it is released by [changing it's status to 'live'](Admin#make-live).
@@ -51,7 +49,7 @@ When a package is made live...
     
   * It automatically updates any older [editions](Welcome#edition). 
 
-    At the next `d3 sync`, if an older edition is installed, and not a pilot, the new live one is installed.
+    At the next `d3 sync`, if there's a receipt for an older edition, and it's not frozen, the new live one is installed.
   
 
 ##### deprecated

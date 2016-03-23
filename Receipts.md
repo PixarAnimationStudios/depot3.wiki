@@ -21,9 +21,8 @@ Like [packages](Packages#status), receipts have a status. Their status is tied t
 
 ##### pilot
 
-Receipts that are newer than the currently [live](Packages#live) package for their [basename](Welcome#basename) have the status 'pilot'.
+Receipts who's editions are newer than the currently [live](Packages#live) package for their [basename](Welcome#basename) have the status 'pilot'. 
 
-A receipt that's in pilot is ignored during a [`d3 sync`](Client#syncing) so it won't get any automatic updates if another edition is made live. However, if the matching package becomes live, so will the receipt. 
 
 ##### live
 
@@ -67,8 +66,6 @@ During a [`d3 sync`](Client#syncing), the receipts on the local machine are upda
 Sometimes you might want a computer to stay on a specific edition of a basename, and not get any updates if a new one becomes live. That can be accompished by 'freezing' the receipt with `d3 freeze <basename>`. 
 
 Once frozen, that basename is skipped during the [d3 sync](Client#syncing) process, so no other edition of the basename will ever be automatically installed.
-
-[Pilot](#pilot) receipts are already skipped during sync, due to their [status](#status) and their 'in-testing' nature. Freezing is independent of status. So if you freeze a pilot receipt, and that receipt becomes live, it will still be frozen.
 
 There are three ways to 'unfreeze' a receipt:
 
