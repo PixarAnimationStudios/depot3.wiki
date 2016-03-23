@@ -78,6 +78,7 @@ Here's how to contact us:
 	  * [Importing existing Casper packages](Admin#importing-existing-casper-packages)
 	* [Editing packages](Admin#editing-packages)
 	* [Making packages live](Admin#making-packages-live)
+	  * [Rolling back](Admin#rolling-back)
 	  * [Auto-cleaning](Admin#auto-cleaning)
 	  * [Make-live script](Admin#make-live-script)
 	* [Deleting packages](Admin#deleting-packages)
