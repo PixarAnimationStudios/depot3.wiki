@@ -49,21 +49,14 @@ In order to install a pacakge, d3 needs to know the name of a non-root 'admin' w
 
 ### Piloting
 
-In order to test a package before it's made [live](Pacakge#status), you can install it on a test machine by specifying its [edition](Welcome#edition): `d3 install <edition>` 
+In order to test a package before it's made [live](Pacakge#status), you can install it on a test machine by specifying its [edition](Welcome#edition): `d3 install <edition>`. d3 will then install that package and it's receipt will have the status ['pilot'](Receipts#status).
 
-d3 will then install that package and it's receipt will have the status ['pilot'](Receipts#status).
+If the pilot's edition becomes [live](Packages#status) on the server, the receipt will be updated to reflect that at the next [sync](#syncing).
 
-Since a pilot package can only be installed intentionally by an admin, d3 will never attempt to automatically interfere with that installation.  This is true even if the receipt becomes [skipped](Pacakge#skipped).
+If a newer edition of the pilot's basename becomes live, the new live one will be installed at the next sync, and the basename will no longer be in pilot on that machine.
 
-While a receipt's status is pilot or skipped, the [sync](#syncing) process will stop auto-updating that basename. The only exception to this is when the edition being piloted becomes [live](Pacakge#live), in which case the receipt is modified to reflect that, and is no longer in pilot.
+If you need to keep a specific edition on the computer, regardless of what becomes live, you must [freeze](#freezing) the receipt so it's ignored during the auto-update phase of syncing.
 
-It's ultimately the responsibility of the admin doing the piloting to ensure clients are depiloted as needed. To help with this, [d3admin](#d3admin) can generate reports of clients with pilot or skipped receipts.
-
-To de-pilot a receipt:
-
-* [Make the piloted edition live](Admin#making-a-package-live), then run `d3 sync`
-* [Uninstall it](#uninstalling)
-* [Force install](#force) the live edition of the basename
 
 ### Uninstalling
 
@@ -95,7 +88,7 @@ Syncing is the heart of d3's automation. When the command `d3 sync` is run on a 
 
 * Auto-updating happens
 
-  For all installed non-pilot receipts, if the currently-live edition for that basename is newer, the update is installed. This is the core function of d3 - the automatic installation of new versions of things when they are released on the server.
+  For all non-[frozen](#freezing) receipts, if the currently-live edition for that basename is newer, the update is installed. This is the core function of d3 - the automatic installation of new versions of things when they are released on the server.
 
 * New scoped packages are installed
 
@@ -111,7 +104,7 @@ Syncing is controlled by a launchd job or Casper policy to run at regular interv
 
 ### Freezing
 
-Receipts can be [frozen](Receipts#freezing) so that they don't auto-update during sync. This is useful for developers who want to hold a group of clients at a deprecated edition for some time, while making a newer edition live for everyone else. 
+Receipts can be [frozen](Receipts#freezing) so that they don't auto-update during sync. This is useful when you want to hold a group of clients at a deprecated or skipped edition for some time, while making a newer edition live for everyone else. 
 
 To freeze a receipt, use `d3 freeze <basename>`
 
