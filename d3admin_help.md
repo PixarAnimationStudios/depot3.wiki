@@ -3,18 +3,18 @@
 
 Below is the command-line extended help output for the d3admin command. 
 
-For details about using d3, inculding definitions of important terms, see the [introduction](Welcome) and [admin documentation](Admin).
+For details about using d3admin, inculding definitions of important terms, see the [introduction](Welcome) and [admin documentation](Admin).
 
 
 
 ## Extended Help Output
 ```
-3admin is a tool for administering packages in d3, a package/patch
+d3admin is a tool for administering packages in d3, a package/patch
 management & deployment tool that enhances the package-handling capabilities
 of the Casper Suite from JAMF Software, LLC.
 
 For detailed documentation see:
-    http://some/url/here
+https://github.com/PixarAnimationStudios/depot3/wiki/Admin
 
 Important Terms:
 
@@ -70,14 +70,6 @@ individual package regardless of status.
   search   Search for and list packages in d3.
               Target = search text (RegExp matching)
               No target = list all packages unless -w
-
-              If text matches any basenames, packages
-              for the basenames are listed
-
-              If text machines any computer group names
-              packages scoped by the groups are listed
-              (auto-install or excluded)
-
 
   report   Report about d3 receipts or puppies on computers.
              Target = basename, or computer name unless -w
@@ -259,6 +251,11 @@ Action search:
                                        the given status. Can be used multiple
                                        times to see multiple statuses.
 
+  --groups                           Instead of basenames, search computer
+                                       group names and report packages scoped
+                                       by those groups for auto-install or
+                                       exclusion.
+
 Action report:
 
   -S, --status <status>              Limit the receipts listed to those with
@@ -267,11 +264,12 @@ Action report:
 
   -z, --frozen                       Limit the receipts listed to frozen ones.
 
-  -q, --queue                        Report computer puppy queues rather than
+  -q, --queue                        Report pending puppy installs rather than
                                        receipts.
 
-  --computer                         The target of the report is a computer name
-                                        so don't look for matching basenames
+  --computers                        The target of the report is a computer name
+                                       and the report is about receipts or
+                                       pending puppy installs on that computer.
 
              
 ```
