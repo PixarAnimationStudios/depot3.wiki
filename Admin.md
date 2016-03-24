@@ -131,7 +131,7 @@ WARNING: You're rolling back to an older edition!
 ALL non-frozen installs of '<basename>' will be downgraded to this edition!
 ```
 
-If you procede, then at the next sync, all computers with any edition of the basename installed will get the older edition.  Newer editions on the server, including the previously live one, will become pilots again.
+If you procede, then at the next sync, all computers with any (non-[frozen](Client#freezing)) edition of the basename installed will get the older edition.  Newer editions on the server, including the previously live one, will become pilots again.
 
 ### Auto-cleaning
 
@@ -142,9 +142,13 @@ This feature of d3 is enabled with the 'admin\_auto\_clean' value of the  [d3.co
 
 The 'admin\_auto\_clean\_keep\_deprecated' setting of the d3.conf file indicates how many deprecated packages to keep on the server. If auto-clean is turned on, and admin\_auto\_clean\_keep\_deprecated is 3, then at any time there will be no skipped, and 3 deprecated packages in any basename, and when the next edition is made live, the oldest deprecated edition will be deleted.
 
-IF 'admin\_auto\_clean\_keep\_deprecated' is greater than zero, and you set 'admin\_auto\_clean\_keep\_latest\_pilots' to true, then the unreleased packages between the newly-live one and the newly-deprecated one are kept on the server as [skipped packages](Packages#status).
+If 'admin\_auto\_clean\_keep\_deprecated' is greater than zero, and you set 'admin\_auto\_clean\_keep\_latest\_pilots' to true, then the unreleased packages between the newly-live one and the newly-deprecated one are kept on the server as [skipped packages](Packages#status).
 
-Auto-cleaning is very handy if you have developers who push many new editions of a basename every week.
+When something is deleted with auto-clean, the package is deleted from Casper as well as d3, unless the package is in use by a Policy.
+
+The same is true of the package's pre- and post- scripts:  if they aren't in use by a Policy or another d3 package, the script's are deleted.
+
+Auto-cleaning is very handy if you have developers who push new editions of a basename frequently.
 
 ### Make-live script
 

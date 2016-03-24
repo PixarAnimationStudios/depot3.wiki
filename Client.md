@@ -41,11 +41,11 @@ d3 keeps track of what's installed by maintaining a set of [receipts](Receipts) 
 
 Installation is done with the install action: `d3 install <basename>`. This causes the currently [live](Pacakge#status) package for the basename to be installed.
 
-Some packages will be automatically installed on some computers during [sync](#syncing).
+Packages with one or more '[auto-groups](Packages#auto-groups)' will be automatically installed on apropriate computers when they [sync](#syncing).
 
-During package installation, d3 will first check that no [prohibiting process](Packages#prohibiting-process) is running, and then might [uninstall older versions](Packages#remove-first) of its basename. Then d3 will run any [pre-install script](Packages#pre-and-post-scripts). If the script exits successfully, the package is installed using `jamf install` and if the install was successful, any [post-install script](Packages#pre-and-post-scripts) is run.
+During package installation, d3 will first check that no [prohibiting process](Packages#prohibiting-process) is running, and then might [uninstall older editions](Packages#remove-first) of its basename. Then d3 will run any [pre-install script](Packages#pre-and-post-scripts). If the script exits successfully, the package is installed using `jamf install`. If the install was successful, any [post-install script](Packages#pre-and-post-scripts) is run.
 
-In order to install a pacakge, d3 needs to know the name of a non-root 'admin' who is doing the install. If d3 can't figure out a name on it's own, it must be provided with the -a/--admin option. When doing a d3 install in a script or Casper policy or any other automated way other than syncing, use the --admin command to provide the name of the script or policy doing the install.
+In order to install a pacakge, d3 needs to know the name of a non-root 'admin' who is doing the install. If d3 can't figure out a name on it's own, it must be provided with the -a/--admin option. When doing a d3 install in a script or Casper policy or any other automated way other than syncing, use the --admin option to provide the name of the script or policy doing the install.
 
 ### Piloting
 
@@ -57,6 +57,14 @@ If a newer edition of the pilot's basename becomes live, the new live one will b
 
 If you need to keep a specific edition on the computer, regardless of what becomes live, you must [freeze](#freezing) the receipt so it's ignored during the auto-update phase of syncing.
 
+
+#### Other installs
+
+Sometimes you may want to install a deprecated or skipped package. 
+
+In either of those cases, you'll need to use the --force option to make d3 do something it normally wouldn't. So:   `d3 install <edition> --force` 
+
+In this case, you might also want to use --freeze, or else the package will be updated to the live version at the next [sync](#syncing).
 
 ### Uninstalling
 
