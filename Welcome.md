@@ -8,7 +8,7 @@
   * [d3admin](#d3admin-the-package-administration-tool)
   * [puppytime](#puppytime-installation-of-the-logout-install-queue)
   * [d3helper](#d3helper-miscellaneous-functionality)
-  * [d3RepoMan](#d3RepoManapp-usage-tracking)
+  * [d3RepoMan](#d3RepoMan-usage-tracking)
   * [The D3 ruby module](#the-d3-ruby-module)
   * [The JSS ruby module](#the-jss-ruby-module)
 * [Basic vocabulary](#basic-vocabulary)
@@ -137,7 +137,7 @@ d3 is made of several parts.
   that allow enhanced reporting about client installs.
   d3helper may provide other uses in the future.
 
-#### d3RepoMan.app: usage tracking
+#### d3RepoMan: usage tracking
 
   This background process is needed if you opt to use the expiration feature of d3.
   It registers with the OS for low-level notifications and simply records a
