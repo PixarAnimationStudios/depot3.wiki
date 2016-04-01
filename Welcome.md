@@ -4,13 +4,13 @@
 * [What is d3?](#what-is-d3)
 * [History](#history)
 * [Components](#components)
-  * [d3](d3-the-client)
-  * [d3admin](d3admin--the-package-administration-tool)
-  * [puppytime](puppytime--installation-of-the-logout-install-queue)
-  * [d3helper](d3helper--miscellaneous-functionality)
-  * [d3RepoMan](d3RepoMan.app)
-  * [The D3 ruby module](the-d3-ruby-module)
-  * [The JSS ruby module](the-jss-ruby-module)
+  * [d3](#d3--the-client)
+  * [d3admin](#d3admin--the-package-administration-tool)
+  * [puppytime](#puppytime--installation-of-the-logout-install-queue)
+  * [d3helper](#d3helper--miscellaneous-functionality)
+  * [d3RepoMan](#d3RepoMan.app)
+  * [The D3 ruby module](#the-d3-ruby-module)
+  * [The JSS ruby module](#the-jss-ruby-module)
 * [Basic vocabulary](#basic-vocabulary)
   * [Basename](#basename)
   * [Version](#version)
@@ -97,7 +97,7 @@ ruby-jss was created specifically as the API connection for d3, but has become u
 
 d3 is made of several parts.
 
-#### d3: the client.
+#### d3 - the client.
 
   The d3 command is the heart of the system. It provides:
   * Pre-release piloting of new packages
