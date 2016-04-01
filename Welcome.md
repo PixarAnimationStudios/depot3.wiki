@@ -4,7 +4,7 @@
 * [What is d3?](#what-is-d3)
 * [History](#history)
 * [Components](#components)
-  * [d3](d3--the-client)
+  * [d3](d3-the-client)
   * [d3admin](d3admin--the-package-administration-tool)
   * [puppytime](puppytime--installation-of-the-logout-install-queue)
   * [d3helper](d3helper--miscellaneous-functionality)
