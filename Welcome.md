@@ -8,7 +8,7 @@
   * [d3admin](#d3admin-the-package-administration-tool)
   * [puppytime](#puppytime-installation-of-the-logout-install-queue)
   * [d3helper](#d3helper-miscellaneous-functionality)
-  * [d3RepoMan](#d3RepoMan-usage-tracking)
+  * [d3RepoMan](#d3repoman-usage-tracking)
   * [The D3 ruby module](#the-d3-ruby-module)
   * [The JSS ruby module](#the-jss-ruby-module)
 * [Basic vocabulary](#basic-vocabulary)
@@ -97,7 +97,7 @@ ruby-jss was created specifically as the API connection for d3, but has become u
 
 d3 is made of several parts.
 
-#### d3: the client.
+#### d3: the client
 
   The d3 command is the heart of the system. It provides:
   * Pre-release piloting of new packages
@@ -109,7 +109,7 @@ d3 is made of several parts.
   * Automatic expiration of unused packages
   * Various kinds of reporting (packages available, packages installed, packages being piloted, etc)
 
-#### d3admin: the package administration tool.
+#### d3admin: the package administration tool
 
   The d3admin command allows administrators and developers to:
   * Add packages to d3 for piloting
@@ -128,7 +128,7 @@ d3 is made of several parts.
   in a customizable manner.
   The default images are a selection of cute puppies, but any images can be used.
 
-#### d3helper: miscellaneous functionality.
+#### d3helper: miscellaneous functionality
 
   Currently d3helper provides a method to display a notification to users that
   something has been added to the logout queue, and they should log out soon.
