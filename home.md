@@ -10,17 +10,20 @@ Feedback is encouraged! d3 was developed in a closed environment to meet our ver
 
 Here's how to contact us:
 
-* [Email the developer](mailto:d3@pixar.com)
+* [Email](mailto:d3@pixar.com)
 * [Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/) (@glenfarclas17)
 
 
 ## Table of Contents
 
-* [Welcome to d3](http://pixaranimationstudios.github.io/depot3/index.html)
-  * [What is d3?](http://pixaranimationstudios.github.io/depot3/index.html#what-is-d3)
-  * [History](http://pixaranimationstudios.github.io/depot3/index.html#history)
-  * [Basic Vocabulary](http://pixaranimationstudios.github.io/depot3/index.html#basic-vocabulary)
-
+* [Welcome to d3](Welcome)
+  * [What is d3?](Welcome#what-is-d3)
+  * [History](Welcome#history)
+  * [Components](Welcome#components)
+  * [Basic vocabulary](Welcome#basic-vocabulary)
+  * [Examples](Welcome#examples)
+  * [Contact](Welcome #contact)
+  * [License](Welcome#license)
 * [Setting up d3](Setup)
   1. [Preparing the servers](Setup-server-prep)
   7. [Policies, Scripts, and Extension Attributes](Setup-policies-scripts-eas)

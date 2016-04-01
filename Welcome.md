@@ -3,7 +3,14 @@
 
 * [What is d3?](#what-is-d3)
 * [History](#history)
-* [Installing d3](#installing-d3)
+* [Components](#components)
+  * [d3](d3--the-client)
+  * [d3admin](d3admin--the-package-administration-tool)
+  * [puppytime](puppytime--installation-of-the-logout-install-queue)
+  * [d3helper](d3helper--miscellaneous-functionality)
+  * [d3RepoMan](d3RepoMan.app)
+  * [The D3 ruby module](the-d3-ruby-module)
+  * [The JSS ruby module](the-jss-ruby-module)
 * [Basic vocabulary](#basic-vocabulary)
   * [Basename](#basename)
   * [Version](#version)
@@ -13,7 +20,8 @@
   * [Receipt](#receipt)
   * [Status](#status)
   * [Puppytime!](#puppytime)
-* [Documentation](#documentation)
+* [Examples](#examples)
+* [Contact](#contact)
 * [License](#license)
 
 
@@ -34,7 +42,9 @@ d3 adds these capabilities and more to Casper's package handling:
 
 d3 is written in Ruby and available as a [github project](https://github.com/PixarAnimationStudios/depot3) and a [Ruby gem](https://rubygems.org/gems/depot3/) called 'depot3'. It interfaces with Casper mostly via it's REST API using the [JSS Ruby module](https://github.com/PixarAnimationStudios/ruby-jss). It also accesses the JSS's backend MySQL database directly to provide enhanced features.
 
-d3 was written to meet Pixar's needs, in our relatively simple Casper environment. Our needs included:
+d3 was written to meet Pixar's needs, in our relatively simple Casper environment.  As such it might not be appropriate for all Casper users. 
+
+Our needs included:
 
 * Fully usable from the command-line and scriptable.
 * Ease-of-use for software developers to package, pilot, and deploy their wares.
@@ -54,7 +64,6 @@ An eventual goal is to integrate a tool like [AutoPkg](https://autopkg.github.io
 d3 will not work with Cloud instances of the JSS. It requires MySQL access to the JSS database. 
 
 It also requires that the the master distribution point be a regular fileshare distribution point, not a JDS.  There is minimal support for a cloud-based distribution point for failover access to package installers (the Casper REST API has no access to cloud distribution point data)
-
 
 [(top)](#welcome)
 
@@ -84,9 +93,69 @@ ruby-jss was created specifically as the API connection for d3, but has become u
 [(top)](#welcome)
 
 
-## Installing d3
+## Components
 
-To start using d3 with your JSS Take a look at the [Setup Guide](https://github.com/PixarAnimationStudios/depot3/wiki/home#table-of-contents)
+d3 is made of several parts.
+
+#### d3 - the client.
+
+  The d3 command is the heart of the system. It provides:
+  * Pre-release piloting of new packages
+  * Manual package installation, uninstallation
+  * Queuing of packages requiring reboot
+  * Removal or installation of packages in the logout/reboot queue
+  * Automatic scoped installations
+  * Automatic updates
+  * Automatic expiration of unused packages
+  * Various kinds of reporting (packages available, packages installed, packages being piloted, etc)
+
+#### d3admin - the package administration tool.
+
+  The d3admin command allows administrators and developers to:
+  * Add packages to d3 for piloting
+  * Release pilot packages for deployment 
+  * Edit package attributes and settings
+  * Delete packages
+  * View reports about packages &  installations
+  * Interactively prompt for all options or...
+  * Accept all options from the commandline, for integration with development workflows.
+
+#### puppytime - installation of the logout-install queue
+
+  Puppytime handles the installation of packages in the logout queue. It is
+  triggered by a Casper logout policy, and displays a slideshow to the user
+  while the installs are happening. After installation, the machine reboots
+  in a customizable manner.
+  The default images are a selection of cute puppies, but any images can be used.
+
+#### d3helper - miscellaneous functionality.
+
+  Currently d3helper provides a method to display a notification to users that
+  something has been added to the logout queue, and they should log out soon.
+  Any other notification method can be used instead, as the notification is
+  handled by a Casper policy. It also can be used to populate extention-attributes
+  that allow enhanced reporting about client installs.
+  d3helper may provide other uses in the future.
+
+#### d3RepoMan.app
+
+  This background process is needed if you opt to use the expiration feature of d3.
+  It registers with the OS for low-level notifications and simply records a
+  timestamp in a plist every time any app comes to the foreground in the GUI.
+  When 'd3 sync' is running, installed packages that are expirable are checked
+  agains the plists to see if they've been in the foreground recently enough, and if not,
+  they are uninstalled.
+
+
+####  The D3 ruby module
+
+  The core funtionality of d3 is in the D3 module, which makes it straightforward
+  to write additional tools that interact with d3. See [http://www.rubydoc.info/gems/depot3](http://www.rubydoc.info/gems/depot3) for the module documentation.
+
+#### The JSS ruby module
+
+  The [ruby-jss](http://pixaranimationstudios.github.io/ruby-jss/index.html) project was the first part of d3 to be released. It provides simplified access to the JSS REST API and underlies all of d3.
+
 
 [(top)](#welcome)
 
@@ -194,17 +263,133 @@ or
 
 [(top)](#welcome)
 
-## Documentation
+## EXAMPLES
 
-The [GitHub project wiki](https://github.com/PixarAnimationStudios/depot3/wiki) has the full documentation for Casper administrators who want to use d3.
+Check out some [basic vocabulary](http://pixaranimationstudios.github.io/depot3/index.html#basic-vocabulary) for learning how d3 uses words like 'sync', 'live', 'edition' and so on.
 
-The Ruby module documentation for both [d3](http://www.rubydoc.info/gems/depot3), and [ruby-jss](http://www.rubydoc.info/gems/ruby-jss) are available for developers who wish to contribute, or just use the modules for their own projects.
+### d3
 
-[(top)](#welcome)
+* Install the currently live edition of a package
+
+  `sudo d3 install transmogrifier`
+
+* Install an un-released edition for piloting
+
+  `sudo d3 install transmogrifier-15-2`
+
+* List currently installed packages
+
+  `sudo d3 list-installed`
+
+  Most d3 actions have short versions, such as 'li' for 'list-installed',
+  and 'i' for 'install'
+
+* Perform all automated tasks
+
+  `sudo d3 sync`
+
+  Syncing is usually done at regular intervals by a launchd job or Casper policy.
+  However it can be run manually at any time to get a client immediately
+  up-to-date. The sync command performs these tasks:
+  
+  * Update the local receipts with any relevant changes from the server packages
+  * Auto-install new packages that are in-scope
+  * Auto-update any installed packages if an update has been made live
+  * Expire any packages that haven't been brought to the foreground within the
+    expiration period.
+
+### d3admin
+
+* Add a new package to d3 interactively
+
+  `d3admin add transmogrifier --walkthru`
+
+  This will present a menu of options for defining the new package. If a previous
+  edition is already in d3, it will be used for the default values of the new one.
+
+
+```
+------------------------------------
+Adding pilot d3 package 'transmogrifier-20-7'
+with values inherited from 'transmogrifier-20-6'
+------------------------------------
+1) Basename: transmogrifier
+2) Version: 20
+3) Revision: 7
+4) JSS Package Name: transmogrifier-20-7.pkg
+5) Description:
+----
+This is a descriptive description
+it describes this package in great depth.
+----
+6) Dist. Point Filename: transmogrifier-20-7.pkg
+7) Category: testing
+8) Limited to OS's: >=10.10.x
+9) Limited to CPU type: none
+10) Needs Reboot: false
+11) Uninstallable: true
+12) Uninstalls older installs: true
+13) Installation prohibited by processes matching: Safari
+14) Auto installed for groups: standard
+15) Not installed for groups: byod
+16) Pre-install script: transmogrifier-install
+17) Post-install script: transmogrifier-install
+18) Pre-uninstall script: transmogrifier-uninstall
+19) Post-uninstall script: transmogrifier-uninstall
+20) Expration: 30
+21) Expration Path: /Applications/Transmogrifier.app/Contents/MacOS/transmogrifier
+22) Source path: /Users/Shared/Transmogrifier.pkg
+Which to change? (1-22, 'x' = done):
+```
+
+* Add a new package to d3 with command-line options (split to multi-line for clarity)
+
+  Not all options need to be provided. Those not provided will either inherit from
+  the previous edition or use default values.
+
+
+```
+d3admin add transmogrifier \
+  --source-path /Users/Shared/Transmogrifier.pkg \
+  --description 'this is a new description' \
+  --pre-install 'better pre-install script' \
+  --auto-groups standard \
+  --excl-groups special-macs \
+  --oses '>=10.10.1' \
+  --remove-first \
+  --category test-apps \
+  --expiration 30 \
+  --expiration-path /Applications/Transmogrifier.app/Contents/MacOS/transmogrifier
+```
+
+* Make a package live
+
+  `d3admin live transmogrifier-20-7`
+
+  Once live, the package will install automatically when a client
+  runs `d3 sync` if:
+  
+  * An older edition of the same basename is installed (auto updating)
+  * The client is in one of the "auto-install" computer groups listed for the package. (scoped auto-installs)
+
+
+* Edit the settings of an existing package interactively
+
+  `d3admin edit transmogrifier-20-7 -w`
+
+  This creates a menu similar to the above. -w is the short version of --walkthru. 
+  
+  Edits can be made non-interactively by providing all new values on the commandline.
+
+As with d3, all actions and options for d3admin have short versions.
+
+
 
 ## Contact
 
-* [Email the developer](mailto:d3@pixar.com)
+Hopefully the [documentation](https://github.com/PixarAnimationStudios/depot3/wiki) is enough to get you going. I'm happy to provide as much assistance as I can, but please be patient if I'm unable to respond quickly. The [#d3 channel in Slack](https://macadmins.slack.com/messages/#d3/) exists for general discussion, questions, and mutual assistance. Remember, this is the first version released outside of our environment.
+
+* [Email](mailto:d3@pixar.com)
 * [Macadmins Slack Channel](https://macadmins.slack.com/messages/#d3/) (@glenfarclas17)
 
 ## License
