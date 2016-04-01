@@ -35,7 +35,7 @@ A deprecated receipt means that a newer [edition](Welcome#edition) of the basena
 
 ##### skipped
 
-If a piloted receipt becomes skipped, it still will not be updated during a sync. The admin who piloted it is responsible for making sure test machines are taken out of pilot as needed. See [Client - piloting](Client#piloting).
+If a piloted receipt becomes skipped, it will be updated during a sync unless it is [frozen](Client#freezing).
 
 ##### missing 
 A missing receipt is one where either...
