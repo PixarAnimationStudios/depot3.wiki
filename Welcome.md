@@ -97,7 +97,7 @@ ruby-jss was created specifically as the API connection for d3, but has become u
 
 d3 is made of several parts.
 
-#### d3 - the client.
+#### d3: the client.
 
   The d3 command is the heart of the system. It provides:
   * Pre-release piloting of new packages
