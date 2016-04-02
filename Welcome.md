@@ -269,102 +269,171 @@ Check out some [basic vocabulary](http://pixaranimationstudios.github.io/depot3/
 
 ### d3
 
+For documentation of d3, see the [Client page](Client) and the [d3 help output](d3_help).
+
 * Install the currently live edition of a package
 
-  `sudo d3 install transmogrifier`
+  ```
+  % sudo d3 install transmogrifier
+  Installing: transmogrifier-2.0-4 (live)
+  Done installing transmogrifier-2.0-4
+  ```
 
-* Install an un-released edition for piloting
+* Install an un-released edition for piloting. In this case, the pilot package is set to remove the previously installed edition before installing.
 
-  `sudo d3 install transmogrifier-15-2`
+  ```
+  % sudo d3 install transmogrifier-2.0-5
+  Updating transmogrifier-2.0-4(live) to transmogrifier-2.0-5(pilot)
+  Uninstalling transmogrifier-2.0-4
+  Done, uninstalled transmogrifier-2.0-4
+  Installing: transmogrifier-2.0-5 (pilot)
+  Done installing transmogrifier-2.0-4
+  ```
 
 * List currently installed packages
 
-  `sudo d3 list-installed`
+	```
+	% sudo d3 list-installed
+	#------' ' next, 'b' prev, 'q' exit, 'h' help ------
+	# All packages installed by d3 (not-uninstallable<, frozen^)
+	# Basename               Vers-Rev    Status     Installed  By                
+	#----------------------------------------------------------------------------            
+	boxedit                  3.0.18-3    live       2015-05-20 auto-installed    
+	caspersuite              9.82-1      live       2016-02-10 auto-installed    
+	chrisltest               3.0-6       live       2016-04-02 chrisl            
+	cocoadialog              3.0b7-1     live       2012-09-04 auto-installed    
+	transmogrifier           2.0-5       pilot      2015-03-08 chrisl
+    ```
 
   Most d3 actions have short versions, such as 'li' for 'list-installed',
-  and 'i' for 'install'
+  and 'i' for 'install'.
+  
+  When d3 and d3admin display lists and reports that are longer than your terminal window, the output is piped thru `less`.
 
 * Perform all automated tasks
 
-  `sudo d3 sync`
+  ```
+  % sudo d3 sync
+  Starting sync
+  Updating receipts
+  Checking for invalid puppies in the queue
+  Checking for updates to installed packages
+  Updating transmogrifier-2.0-5 (pilot) to transmogrifier-2.0-6 (live)
+  Checking for new packages to auto-install
+  Starting expiration check
+  Finished sync
+  ```
 
   Syncing is usually done at regular intervals by a launchd job or Casper policy.
   However it can be run manually at any time to get a client immediately
   up-to-date. The sync command performs these tasks:
   
   * Update the local receipts with any relevant changes from the server packages
+  * Remove any pending logout installs from the puppy queue if the package is no longer available.
+  * Auto-update any installed packages if an update has been made live (and the receipt isn't frozen)
   * Auto-install new packages that are in-scope
-  * Auto-update any installed packages if an update has been made live
   * Expire any packages that haven't been brought to the foreground within the
     expiration period.
 
 ### d3admin
 
-* Add a new package to d3 interactively
+For documentation of d3admin, see the [Admin page](Admin) and the [d3admin help output](d3admin_help).
 
-  `d3admin add transmogrifier --walkthru`
+* Add a new package to d3 interactively
 
   This will present a menu of options for defining the new package. If a previous
   edition is already in d3, it will be used for the default values of the new one.
 
 
-```
-------------------------------------
-Adding pilot d3 package 'transmogrifier-20-7'
-with values inherited from 'transmogrifier-20-6'
-------------------------------------
-1) Basename: transmogrifier
-2) Version: 20
-3) Revision: 7
-4) JSS Package Name: transmogrifier-20-7.pkg
-5) Description:
-----
-This is a descriptive description
-it describes this package in great depth.
-----
-6) Dist. Point Filename: transmogrifier-20-7.pkg
-7) Category: testing
-8) Limited to OS's: >=10.10.x
-9) Limited to CPU type: none
-10) Needs Reboot: false
-11) Uninstallable: true
-12) Uninstalls older installs: true
-13) Installation prohibited by processes matching: Safari
-14) Auto installed for groups: standard
-15) Not installed for groups: byod
-16) Pre-install script: transmogrifier-install
-17) Post-install script: transmogrifier-install
-18) Pre-uninstall script: transmogrifier-uninstall
-19) Post-uninstall script: transmogrifier-uninstall
-20) Expration: 30
-21) Expration Path: /Applications/Transmogrifier.app/Contents/MacOS/transmogrifier
-22) Source path: /Users/Shared/Transmogrifier.pkg
-Which to change? (1-22, 'x' = done):
-```
+	```
+	% d3admin add transmogrifier --walkthru
+	------------------------------------
+	Adding pilot d3 package 'transmogrifier-2.0-7'
+	with values inherited from 'transmogrifier-2.0-6'
+	------------------------------------
+	1) Basename: transmogrifier
+	2) Version: 2.0
+	3) Revision: 7
+	4) JSS Package Name: transmogrifier-2.0-7.pkg
+	5) Description:
+	----
+	This is a descriptive description
+	it describes this package in great depth.
+	----
+	6) Dist. Point Filename: transmogrifier-2.0-7.pkg
+	7) Category: testing
+	8) Limited to OS's: >=10.10.x
+	9) Limited to CPU type: none
+	10) Needs Reboot: false
+	11) Uninstallable: true
+	12) Uninstalls older installs: true
+	13) Installation prohibited by processes matching: Safari
+	14) Auto installed for groups: standard
+	15) Not installed for groups: byod
+	16) Pre-install script: transmogrifier-install
+	17) Post-install script: transmogrifier-install
+	18) Pre-uninstall script: transmogrifier-uninstall
+	19) Post-uninstall script: transmogrifier-uninstall
+	20) Expration: 30
+	21) Expration Path: /Applications/Transmogrifier.app/Contents/MacOS/transmogrifier
+	22) Source path: /Users/Shared/Transmogrifier.pkg
+	Which to change? (1-22, 'x' = done, ^c=cancel): x
+	
+	*****************************************
+	Ahoy there! You are about to:
+	Create a new package 'transmogrifier-2.0-7' in d3
+	with settings shown above.
+	*****************************************
+	
+	Are you SURE? (y/n): y
+	Saving new pilot transmogrifier-2.0-7to the server...
+	Indexing...
+	Uploading to the Master Distribution Point...
+	Done!
+	To pilot it, run 'sudo d3 install transmogrifier-2.0-7' on a test machine.
+	To make it live, run 'd3admin live transmogrifier-2.0-7' on your machine.
+	```
 
 * Add a new package to d3 with command-line options (split to multi-line for clarity)
 
   Not all options need to be provided. Those not provided will either inherit from
   the previous edition or use default values.
 
-
-```
-d3admin add transmogrifier \
-  --source-path /Users/Shared/Transmogrifier.pkg \
-  --description 'this is a new description' \
-  --pre-install 'better pre-install script' \
-  --auto-groups standard \
-  --excl-groups special-macs \
-  --oses '>=10.10.1' \
-  --remove-first \
-  --category test-apps \
-  --expiration 30 \
-  --expiration-path /Applications/Transmogrifier.app/Contents/MacOS/transmogrifier
-```
+	
+	```
+	% d3admin add transmogrifier \
+	  --source-path /Users/Shared/Transmogrifier.pkg \
+	  --description 'this is a new description' \
+	  --pre-install 'better pre-install script' \
+	  --auto-groups standard \
+	  --excl-groups special-macs \
+	  --oses '>=10.10.1' \
+	  --remove-first \
+	  --category test-apps \
+	  --expiration 30 \
+	  --expiration-path /Applications/Transmogrifier.app/Contents/MacOS/transmogrifier
+	```
 
 * Make a package live
 
-  `d3admin live transmogrifier-20-7`
+  ```
+  % d3admin live transmogrifier-2.0-7
+	  
+	*****************************************
+	Ahoy there! You are about to:
+	Make transmogrifier-2.0-7 live for basename 'chrisltest'
+	*****************************************
+	
+	Are you SURE? (y/n): y
+	Done 'transmogrifier-2.0-7' is now live.
+	Starting auto-clean of old packages for 'chrisltest'
+	Keeping 3 deprecated packages.
+	Keeping most recent pilot packages as skipped.
+	Finished auto-clean of old packages for 'chrisltest'
+	Done!
+	New installs of basename 'transmogrifier' will get 2.0-7
+	Existing installs will be updated at the next d3 sync.
+  ```
 
   Once live, the package will install automatically when a client
   runs `d3 sync` if:
@@ -381,7 +450,51 @@ d3admin add transmogrifier \
   
   Edits can be made non-interactively by providing all new values on the commandline.
 
-As with d3, all actions and options for d3admin have short versions.
+* searching packages on the server
+
+  The 'search' action lists packages on the server. Without any targets, it lists all packages.
+  
+  ```
+    % d3admin search transmogrifier
+	# All 'transmogrifier' packages in d3
+	# Edition            Status     Added      By       Released   By       
+	#-----------------------------------------------------------------------   
+	transmogrifier-1.6-1 deprecated 2015-10-08 barney   2015-10-08 barney    
+	transmogrifier-1.7-1 deprecated 2015-11-08 barney   2015-11-08 fred 
+	transmogrifier-1.8-2 deprecated 2015-12-14 wilma    2015-12-20 wilma    
+	transmogrifier-2.0-1 skipped    2016-03-01 barney   -          -        
+	transmogrifier-2.0-2 skipped    2016-03-03 barney   -          -        
+	transmogrifier-2.0-3 skipped    2016-03-04 barney   -          -        
+	transmogrifier-2.0-4 skipped    2016-03-04 barney   -          -        
+	transmogrifier-2.0-5 skipped    2016-03-09 chrisl   -          -        
+	transmogrifier-2.0-6 skipped    2016-03-09 chrisl   -          -        
+	transmogrifier-2.0-7 live       2016-03-10 chrisl   2016-03-16 chrisl    
+	transmogrifier-2.1-1 pilot      2016-03-29 wilma    -          -        
+	transmogrifier-2.1-2 pilot      2016-03-31 wilma    -          -        
+  ```
+
+* report receipts on client computers
+  
+  The 'report' action will generate reports about what's installed on clients, as of the last 'jamf recon'.
+  
+  ```
+    % d3admin report transmogrifier
+    #------' ' next, 'b' prev, 'q' exit, 'h' help ------
+	# All computers with  'transmogrifier' receipts
+	# Computer   User    Edition              Status     As_of      Frozen Installed  By             
+	#----------------------------------------------------------------------------------------------
+	ale         fred     transmogrifier-2.0-7 live       2016-04-01 -      2016-03-16 auto-installed 
+	wine        wilma    transmogrifier-1.8-2 deprecated 2016-04-01 frozen 2015-12-20 auto-installed 
+	whiskey     barney   transmogrifier-2.1-1 pilot      2016-04-01 -      2016-03-29 wilma
+	tequila     betty    transmogrifier-2.1-2 pilot      2016-04-01 -      2016-03-31 wilma 
+	gin         pebbles  transmogrifier-345-3 live       2016-03-31 -      2016-03-16 metro          
+	vodka       bambam   transmogrifier-345-3 live       2016-04-01 -      2016-03-16 auto-installed 
+	rum         dino     transmogrifier-2.0-7 live       2016-04-01 -      2016-03-16 auto-installed 
+	[...]
+  ```
+
+
+As with d3, all actions and options for d3admin have short versions, and lists & reports are displayed with `less` if they are longer than your terminal window.
 
 
 
