@@ -63,9 +63,9 @@ During a [`d3 sync`](Client#syncing), the receipts on the local machine are upda
 
 ## Freezing
 
-Sometimes you might want a computer to stay on a specific edition of a basename, and not get any updates if a new one becomes live. That can be accompished by 'freezing' the receipt with `d3 freeze <basename>`. 
+Sometimes you might want a computer to stay on a specific edition of a basename, and not get any updates if a new one becomes live. That can be accompished by 'freezing' the receipt with `d3 freeze <basename>`. To immediately freeze a receipt upon installation, use `d3 install <basename|edition> --freeze`.
 
-Once frozen, that basename is skipped during the [d3 sync](Client#syncing) process, so no other edition of the basename will ever be automatically installed.
+Once frozen, that basename is skipped during the update part of [`d3 sync`](Client#syncing), so no other edition of the basename will ever be automatically installed.
 
 There are three ways to 'unfreeze' a receipt:
 
