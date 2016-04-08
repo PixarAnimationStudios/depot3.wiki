@@ -8,7 +8,7 @@ A d3 client is a computer managed by Casper, that uses d3 to do local package ma
   * [Piloting](#piloting)
   * [Uninstalling](#uninstalling)
   * [Conditional Installs and Uninstalls](#conditional-installs-and-uninstalls)
-  * [--admin option](#admin-option)
+  * [--admin option](#--admin-option)
 * [Syncing](#syncing)
   * [Freezing](#freezing)
 * [Scoping](#scoping)
