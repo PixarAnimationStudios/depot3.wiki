@@ -8,6 +8,7 @@ A d3 client is a computer managed by Casper, that uses d3 to do local package ma
   * [Piloting](#piloting)
   * [Uninstalling](#uninstalling)
   * [Conditional Installs and Uninstalls](#conditional-installs-and-uninstalls)
+  * [--admin option](#--admin-option)
 * [Syncing](#syncing)
   * [Freezing](#freezing)
 * [Scoping](#scoping)
@@ -83,6 +84,15 @@ d3 provides pre- and post-install, and pre- and post-remove scripts. If the pre-
 These scripts are just Casper scripts, and under the hood, they are run via the `jamf runScript` command.
 
 See [Packages - pre- and post- scripts](Packages#pre-and-post-scripts) for a discussion of conditional installs and uninstalls, as well as the special meaning of pre- scripts exiting with status 111.
+
+### --admin option
+
+Whenever installing a package, d3 needs to know who is doing it, or what's automating it. This name is reported in the output of the 'list-installed' action. To be meaningful, the name cannot be 'root', or any of the words defined in the 'client\_prohibited\_admin_names' setting of [the d3.conf file](d3.conf.example). 
+
+For auto-installs and updates during a sync, the string 'auto-installed' is used, but for manual or scripted installs, d3 needs to know.  Even though it is running as root, d3 tries to figure out who's running the command, by looking at the environment for SUDO\_USER or SSH\_CLIENT\_USER.  If neither are set, or they return a non-valid word, then it will raise an error. To avoid this, provide a name with the --admin/-a option. 
+
+The name need not be a real admin's name, it just needs to be something meaningful to indicate how or why the package was installed. For example, if the pre-install script for package 'transmogrifier-4-12' installs another package, it can use `d3 install transmogrifier-helper --admin transmogrifier-pre-install`.  If you have a policy that installs a the live 'foo' onto some finely-scoped machines,  the policy could execute `d3 install foo --admin foo-deploy-policy`
+
 
 ## Syncing
 
