@@ -102,8 +102,26 @@ If you don't already have one, you'll need to create a read-only SQL account on 
 
 This account will be used by the clients for maintaining d3 packages locally.
 
+
+Here 's the SQL to create a user called 'd3readonly', from any host other than the mysql server, and assign the required privs.  Be sure to change the password to something other than 'myROpass'
+
+```
+CREATE USER 'd3readonly'@'%' IDENTIFIED BY 'myROpass';
+GRANT SELECT ON jamfsoftware.cloud_distribution_point TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.computers_denormalized TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.d3_packages TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.extension_attribute_values TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.package_contents TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.package_receipts TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.packages TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.policies TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.policy_packages TO 'd3readonly'@'%';
+GRANT SELECT ON jamfsoftware.policy_scripts TO 'd3readonly'@'%';
+
+```
+
 ### Read-write sql access for d3admin
-You'll also need one or more accounts that have read-only access to tables above, but also have read-write access to 
+You'll also need one or more accounts that have the same read-only access to tables above, but also have read-write access to 
 
 - d3_packages (created above)
 
@@ -112,3 +130,21 @@ This will be used by the admins maintaining packages in d3.
 You could use a single account and share it with all the admins, or you could give each admin their own acct (better for tracking changes)
 
 The admins will need to know the credentials for this acct.
+
+Here 's the SQL to create a user called 'd3readwrite', from any host other than the mysql server, and assign the required privs.  Be sure to change the password to something other than 'myRWpass'
+
+```
+CREATE USER 'd3readwrite'@'%' IDENTIFIED BY 'myRWpass';
+GRANT SELECT ON jamfsoftware.cloud_distribution_point TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.computers_denormalized TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.d3_packages TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.extension_attribute_values TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.package_contents TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.package_receipts TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.packages TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.policies TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.policy_packages TO 'd3readwrite'@'%';
+GRANT SELECT ON jamfsoftware.policy_scripts TO 'd3readwrite'@'%';
+GRANT ALL ON jamfsoftware.d3_packages TO 'd3readwrite'@'%';
+```
+
