@@ -107,6 +107,7 @@ Here 's the SQL to create a user called 'd3readonly', from any host other than t
 
 ```
 CREATE USER 'd3readonly'@'%' IDENTIFIED BY 'myROpass';
+GRANT SELECT ON jamfsoftware.db_schema_information TO 'd3readonly'@'%';
 GRANT SELECT ON jamfsoftware.cloud_distribution_point TO 'd3readonly'@'%';
 GRANT SELECT ON jamfsoftware.computers_denormalized TO 'd3readonly'@'%';
 GRANT SELECT ON jamfsoftware.d3_packages TO 'd3readonly'@'%';
@@ -135,6 +136,7 @@ Here 's the SQL to create a user called 'd3readwrite', from any host other than 
 
 ```
 CREATE USER 'd3readwrite'@'%' IDENTIFIED BY 'myRWpass';
+GRANT SELECT ON jamfsoftware.db_schema_information TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.cloud_distribution_point TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.computers_denormalized TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.d3_packages TO 'd3readwrite'@'%';
