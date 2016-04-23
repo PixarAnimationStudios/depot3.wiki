@@ -1,3 +1,5 @@
+# How to install a skipped or deprecated package
+
 ## Here's how:
 
 Install a [skipped](Packages#status) or [deprecated](Packages#status) package by using the '[install](Client#installing-packages)' action of the d3 command, with the [edition](Welcome#basic-vocabulary) of the package you want. Because the packages are older than live, you'll need to use [--force / -f](Client#force)

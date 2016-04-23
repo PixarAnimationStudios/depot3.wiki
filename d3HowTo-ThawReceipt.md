@@ -1,4 +1,4 @@
-# How To thaw a receipt
+# How to thaw a receipt
 
 ## Here's how:
 

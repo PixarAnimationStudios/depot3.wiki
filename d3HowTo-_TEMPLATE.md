@@ -1,4 +1,4 @@
-# How To 
+# How to 
 
 ## Here's how:
 

@@ -1,3 +1,5 @@
+# How to install a live package
+
 ## Here's how:
 
 Install a [live](Packages#status) package by using the '[install](Client#installing-packages)' action with the d3 command, and the [basename](Welcome#basic-vocabulary) of the package you want.

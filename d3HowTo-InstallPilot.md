@@ -1,3 +1,5 @@
+# How to install a pilot package
+
 ## Here's how:
 
 Install a [pilot](Packages#status) package by using the  '[install](Client#installing-packages)' action of the d3 command, with the [edition](Welcome#basic-vocabulary) of the pilot package you want.

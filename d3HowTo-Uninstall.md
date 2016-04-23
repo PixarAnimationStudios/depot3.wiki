@@ -1,4 +1,4 @@
-# How To Uninstall a package
+# How to Uninstall a package
 
 ## Here's how:
 
