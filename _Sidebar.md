@@ -6,3 +6,4 @@
 * [Client](Client)
 * [Admin](Admin)
 * [Configuration](Config)
+* [How-tos and FAQ](HowTos_and_FAQ)

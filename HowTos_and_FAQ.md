@@ -6,7 +6,7 @@
 *   [Install a package not available for this machine](d3HowTo-)
 *   [Uninstall a package](d3HowTo-Uninstall)
 *   [Freeze a receipt](d3HowTo-FreezeReceipt)
-*   [Thaw a receipt](d3HowTo-)
+*   [Thaw a receipt](d3HowTo-ThawReceipt)
 *   [Sync d3](d3HowTo-)
 *   [List packages](d3HowTo-)
 *   [List receipts](d3HowTo-)
