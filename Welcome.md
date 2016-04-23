@@ -199,13 +199,13 @@ Only one edition of a basename can be installed at a time.
 
 ### Package
 
-A package in d3 is a package in Casper. It can be used as any other package in Casper, in policies and Casper Remote (but be careful with that!). When a package is added to d3 (possibly by importing from an existing Casper package), extra data about it is stored in the JSS, which allows for d3's enhanced features. 
+A Package in d3 is a package in Casper. It can be used as any other package in Casper, in policies and Casper Remote (but be careful with that!). When a package is added to d3 (possibly by importing from an existing Casper package), extra data about it is stored in the JSS, which allows for d3's enhanced features. Throughout this documentation the word "package" usually refers to a thing stored on the server. See [Receipt](#receipt) below.
 
 [(top)](#welcome)
 
 ### Receipt
 
-A receipt is the on-disk representation of a d3 Package installed onto a client computer. Receipts have basenames, editions, and status, just like packages. Only one receipt per basename can be installed at a time. d3 receipts are stored separately from JAMF receipts and Apple .pkg receipts.
+A receipt is the on-disk representation of a d3 Package installed onto a client computer. Receipts have basenames, editions, and status, just like packages. Only one receipt per basename can be installed at a time. d3 receipts are stored separately from JAMF receipts and Apple .pkg receipts. Throughout this documentation the word "package" usually refers to a thing stored on the server, "receipt" refers to a thing installed on a client computer.
 
 [(top)](#welcome)
 
