@@ -90,8 +90,8 @@ Here's how to contact us:
 	* [Environment](Admin#environment)
 
 * [Configuration](Config)
-  * [jss_gem.conf](Config#jssgemconf)
-  * [d3.conf](Config#d3conf)
+  * [ruby-jss.conf](Config#etcruby-jssconf)
+  * [d3.conf](Config#etcd3conf)
   * [admin keychains](Config#admin-keychains)
   * [casper policies and scripts used by d3](Configuration#policies-and-scripts-used-by-d3)
  
