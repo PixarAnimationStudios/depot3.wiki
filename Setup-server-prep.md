@@ -125,6 +125,7 @@ GRANT SELECT ON jamfsoftware.policy_scripts TO 'd3readonly'@'%';
 You'll also need one or more accounts that have the same read-only access to tables above, but also have read-write access to 
 
 - d3_packages (created above)
+- package_contents (the package index table of the JSS)
 
 This will be used by the admins maintaining packages in d3. 
 
@@ -141,12 +142,12 @@ GRANT SELECT ON jamfsoftware.cloud_distribution_point TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.computers_denormalized TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.d3_packages TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.extension_attribute_values TO 'd3readwrite'@'%';
-GRANT SELECT ON jamfsoftware.package_contents TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.package_receipts TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.packages TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.policies TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.policy_packages TO 'd3readwrite'@'%';
 GRANT SELECT ON jamfsoftware.policy_scripts TO 'd3readwrite'@'%';
+GRANT ALL ON jamfsoftware.package_contents TO 'd3readwrite'@'%';
 GRANT ALL ON jamfsoftware.d3_packages TO 'd3readwrite'@'%';
 ```
 
