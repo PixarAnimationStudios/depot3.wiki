@@ -8,7 +8,7 @@ d3 and d3admin are command-line tools. You'll be doing all this in a terminal.
 
 ## Installing with the .pkg installer
 
-A [.pkg installer is available](http://pixaranimationstudios.github.io/depot3/depot3.pkg) for d3. 
+A .pkg installer is available for d3. Get the latest version from the Download link on the [d3 homepage](http://pixaranimationstudios.github.io/depot3/index.html) 
 
 If you use it, it will install d3, and all it's dependencies. It installs them in the OS-default location for system-wide Ruby Gems: /Library/Ruby/Gems/2.0.0/
 If that location works for your site, you'll be able to use that .pkg to [install d3 on your managed computers](Setup-push-to-computers).
